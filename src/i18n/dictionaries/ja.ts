@@ -12,6 +12,7 @@ const ja = {
   footer: {
     logo: "Japan Trading 株式会社",
     copyright: "© 2026 Japan Trading株式会社 All rights reserved.",
+    tagline: "世界のインポーターと、まだ知られざる生産者、そして卓越した製品をつなぐ。",
   },
   metadata: {
     home: {
@@ -29,6 +30,11 @@ const ja = {
   },
   home: {
     heroTagline: "まだ見ぬ卓越を、世界へつなぐ",
+    heroEyebrow: "Tokyo · Latin America",
+    heroTitleLead: "ラテンアメリカから",
+    heroTitleEm: "世界へ。",
+    heroSub: "ラテンアメリカの優れた食の生産者——農産物と水産物——を、日本を結節点に、世界のインポーターとバイヤーへつなぎます。",
+    heroCta: "事業を見る",
     scroll: "Scroll",
     mission: {
       label: "私たちの使命",
@@ -38,11 +44,11 @@ const ja = {
     business: {
       label: "事業内容",
       title: "私たちのビジネス",
-      subtitle: "ラテンアメリカの生産者とグローバル市場をつなぐ4つの統合された柱\u2014\u2014日本を中心に。",
+      subtitle: "ラテンアメリカの生産者とグローバル市場をつなぐ3つの統合された柱\u2014\u2014日本を中心に。",
       cards: [
         {
           number: "01",
-          title: "トレーディング",
+          title: "フードトレーディング",
           text: "ラテンアメリカの農産物・水産物を世界中の商社や食品インポーターとつなぎます。",
           link: "詳しく見る",
         },
@@ -54,12 +60,6 @@ const ja = {
         },
         {
           number: "03",
-          title: "展示会支援",
-          text: "FOODEX Japan、スーパーマーケット・トレードショーなど、日本の主要展示会に出展するラテンアメリカ企業へのフルサービス支援。",
-          link: "詳しく見る",
-        },
-        {
-          number: "04",
           title: "日本市場コンサルティング",
           text: "日本市場への参入を目指すラテンアメリカ企業への包括的コンサルティング\u2014\u2014会社設立から事業拡大まで。",
           link: "詳しく見る",
@@ -147,11 +147,11 @@ const ja = {
     hero: {
       label: "事業内容",
       title: "目的ある貿易を、確かなつながりへ",
-      subtitle: "ラテンアメリカの生産者と世界の市場をつなぐ、4つの実務的なサービス。",
+      subtitle: "ラテンアメリカの生産者と世界の市場をつなぐ、3つの実務的なサービス。",
     },
     trading: {
       number: "01",
-      title: "トレーディング",
+      title: "フードトレーディング",
       text1: "Japan Tradingの中核は国際貿易事業です。ラテンアメリカの農産物・水産物を世界中の商社や食品インポーターとつなぎます。",
       text2: "Japan Tradingは、商品の選定、品質確認、輸送手配、書類準備、輸入条件の確認まで、国際取引に必要な実務を一つひとつ丁寧にサポートします。ラテンアメリカ各地の生産者との深い信頼関係を通じて、品質、背景、そして可能性を備えた製品を見出し、世界のインポーターへとつなげます。",
       imageAlt: "沿岸海域の円形ネットペンを備えた養殖場",
@@ -179,7 +179,7 @@ const ja = {
       mapAlt: "メキシコからティエラ・デル・フエゴまで10,000kmにわたるラテンアメリカの地図",
     },
     consulting: {
-      number: "04",
+      number: "03",
       title: "日本市場コンサルティング",
       text: "日本市場への参入を目指すラテンアメリカ企業に向けて、市場調査、会社設立、パートナー選定、販路開拓、事業開発までを実務的にサポートします。",
       cta: "コンサルティングについて詳しく",
@@ -304,12 +304,20 @@ const ja = {
       title: "企業情報",
       subtitle: "Japan Trading株式会社",
     },
-    companyName: { label: "会社名", value: "Japan Trading株式会社" },
-    headOffice: { label: "本社所在地", value: "東京都港区麻布十番1丁目5\u221210 アトラスビル4F" },
-    established: { label: "設立", value: "2026年5月1日" },
+    companyName: { label: "会社名", value: "Japan Trading株式会社\nJapan Trading Co., Ltd." },
+    headOffice: { label: "本社所在地", value: "東京都港区六本木5-17-6 オークヒル2F\n（2027年1月移転）" },
+    established: { label: "設立", value: "2026年5月" },
     businessLines: {
       label: "事業内容",
-      value: "農産物・水産物の国際貿易\nビジネスマッチングプラットフォーム（テラマール - TerraMar）\n日本国内の食品展示会支援\n日本市場参入コンサルティング",
+      value: "農産物・水産物の国際貿易\nビジネスマッチングプラットフォーム（テラマール - TerraMar）\n日本市場参入コンサルティング",
+    },
+    access: {
+      label: "アクセス",
+      stations: [
+        { name: "六本木駅", lines: "日比谷線 / 大江戸線", time: "徒歩6分" },
+        { name: "麻布十番駅", lines: "南北線 / 大江戸線", time: "徒歩6分" },
+        { name: "六本木一丁目駅", lines: "南北線", time: "徒歩6分" },
+      ],
     },
   },
   contact: {
@@ -337,7 +345,7 @@ const ja = {
         { value: "Dr.", label: "Dr." },
       ],
     },
-    office: { label: "", value: "" },
+    office: { label: "オフィス", value: "東京都港区六本木5-17-6 オークヒル2F" },
   },
   thankYou: {
     hero: {

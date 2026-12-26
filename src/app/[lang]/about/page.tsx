@@ -18,60 +18,57 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
 
   return (
     <main>
-      <PageHero label={t.hero.label} title={t.hero.title} subtitle={t.hero.subtitle} />
+      <PageHero label={t.hero.label} title={t.hero.title} subtitle={t.hero.subtitle} band="/about-band.jpeg" />
 
+      {/* STORY */}
       <section className="section">
-        <div className="container">
-          <div className="split-section">
-            <div className="split-section__image">
-              <FadeIn>
-                <Image src="/hero-shoji.png" alt={t.story.imageAlt} width={600} height={400} style={{ width: "100%", height: "auto" }} />
-              </FadeIn>
+        <FadeIn>
+          <div className="wrap split">
+            <div className="split__img">
+              <Image src="/hero-shoji.jpg" alt={t.story.imageAlt} width={800} height={600} style={{ width: "100%", height: "100%" }} />
             </div>
-            <div className="split-section__text">
-              <FadeIn>
-                <p className="section__label">{t.story.label}</p>
-                <h2 className="section__title">{t.story.title}</h2>
-                <p className="section__text">{t.story.text1}</p>
-                <p className="section__text" style={{ marginTop: "1.5rem" }}>{t.story.text2}</p>
-              </FadeIn>
+            <div className="split__text">
+              <span className="eyebrow">{t.story.label}</span>
+              <h2 className="h2" style={{ marginBottom: "1.2rem" }}>{t.story.title}</h2>
+              <p className="lead">{t.story.text1}</p>
+              <p className="lead" style={{ marginTop: "1.2rem" }}>{t.story.text2}</p>
             </div>
           </div>
-        </div>
+        </FadeIn>
       </section>
 
-      <section className="section section--dark">
-        <div className="container--narrow">
-          <FadeIn>
-            <div style={{ textAlign: "center" }}>
-              <p className="section__label">{t.philosophy.label}</p>
-              <h2 className="section__title">{t.philosophy.title}</h2>
-              <div className="section__divider" style={{ margin: "0 auto var(--space-xl)" }} />
-              <p className="section__text" style={{ textAlign: "center", maxWidth: "640px", margin: "0 auto" }}>{t.philosophy.text}</p>
-            </div>
-          </FadeIn>
-        </div>
+      {/* PHILOSOPHY */}
+      <section className="section section--white">
+        <FadeIn>
+          <div className="sec-head sec-head--center">
+            <span className="eyebrow">{t.philosophy.label}</span>
+            <h2 className="h2">{t.philosophy.title}</h2>
+          </div>
+        </FadeIn>
+        <FadeIn>
+          <p className="lead lead--center">{t.philosophy.text}</p>
+        </FadeIn>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <FadeIn>
-            <div style={{ textAlign: "center" }}>
-              <p className="section__label">{t.why.label}</p>
-              <h2 className="section__title">{t.why.title}</h2>
-            </div>
-          </FadeIn>
-          <div className="why__grid why__grid--light">
+      {/* WHY */}
+      <section className="section section--sumi">
+        <FadeIn>
+          <div className="sec-head sec-head--center">
+            <span className="eyebrow">{t.why.label}</span>
+            <h2 className="h2" style={{ color: "#fff" }}>{t.why.title}</h2>
+          </div>
+        </FadeIn>
+        <FadeIn>
+          <div className="why3">
             {t.why.items.map((item, i) => (
-              <FadeIn key={i}>
-                <div className="why__item">
-                  <h3 className="why__item-title" style={{ color: "var(--text-primary)" }}>{item.title}</h3>
-                  <p className="why__item-text" style={{ color: "var(--text-secondary)" }}>{item.text}</p>
-                </div>
-              </FadeIn>
+              <div className="why3__item" key={i}>
+                <span className="why3__n">{`0${i + 1}`}</span>
+                <h3 className="why3__t">{item.title}</h3>
+                <p className="why3__x">{item.text}</p>
+              </div>
             ))}
           </div>
-        </div>
+        </FadeIn>
       </section>
     </main>
   );

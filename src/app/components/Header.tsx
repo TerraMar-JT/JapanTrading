@@ -10,7 +10,6 @@ type NavDict = {
   readonly about: string;
   readonly business: string;
   readonly terramar: string;
-  readonly exhibition: string;
   readonly consulting: string;
   readonly company: string;
   readonly contact: string;
@@ -45,6 +44,7 @@ export default function Header({
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -53,11 +53,9 @@ export default function Header({
   }, [pathname]);
 
   const links = [
-    { href: localizedHref("/", lang), label: nav.home, base: "/" },
     { href: localizedHref("/about", lang), label: nav.about, base: "/about" },
     { href: localizedHref("/business", lang), label: nav.business, base: "/business" },
     { href: localizedHref("/terramar", lang), label: nav.terramar, base: "/terramar" },
-    { href: localizedHref("/exhibition", lang), label: nav.exhibition, base: "/exhibition" },
     { href: localizedHref("/consulting", lang), label: nav.consulting, base: "/consulting" },
     { href: localizedHref("/company", lang), label: nav.company, base: "/company" },
     { href: localizedHref("/contact", lang), label: nav.contact, base: "/contact" },
@@ -67,71 +65,45 @@ export default function Header({
 
   return (
     <>
-      <header
-        className={`header ${scrolled || !isHome ? "header--scrolled" : ""}`}
-      >
-        <div className="header__inner">
-          <Link href={localizedHref("/", lang)} className="header__logo">
+      <header className={`header ${scrolled || !isHome ? "header--solid" : ""}`}>
+        <Link href={localizedHref("/", lang)} className="header__brand">
+          <b>
             Japan Trading
-          </Link>
-          <nav className="header__nav">
-            {links.map((l) => (
-              <Link
-                key={l.base}
-                href={l.href}
-                className={basePath === l.base ? "header__nav-active" : ""}
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="header__lang">
+            <i className="dot" />
+          </b>
+          <span>Tokyo · Latin America</span>
+        </Link>
+
+        <nav className="header__nav">
+          {links.map((l) => (
             <Link
-              href={langSwitch("en")}
-              className={currentLang === "en" ? "header__lang-active" : ""}
+              key={l.base}
+              href={l.href}
+              className={basePath === l.base ? "header__nav-active" : ""}
             >
-              EN
+              {l.label}
             </Link>
+          ))}
+          <span className="header__lang">
+            <Link href={langSwitch("en")} className={currentLang === "en" ? "header__lang-active" : ""}>EN</Link>
             <span className="header__lang-divider">/</span>
-            <Link
-              href={langSwitch("ja")}
-              className={currentLang === "ja" ? "header__lang-active" : ""}
-            >
-              日本語
-            </Link>
+            <Link href={langSwitch("ja")} className={currentLang === "ja" ? "header__lang-active" : ""}>日本語</Link>
             <span className="header__lang-divider">/</span>
-            <Link
-              href={langSwitch("es")}
-              className={currentLang === "es" ? "header__lang-active" : ""}
-            >
-              ES
-            </Link>
-          </div>
-          <button
-            className="header__menu-btn"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
-            <span
-              style={
-                mobileOpen
-                  ? { transform: "rotate(45deg) translate(4px, 4px)" }
-                  : {}
-              }
-            />
-            <span style={mobileOpen ? { opacity: 0 } : {}} />
-            <span
-              style={
-                mobileOpen
-                  ? { transform: "rotate(-45deg) translate(4px, -4px)" }
-                  : {}
-              }
-            />
-          </button>
-        </div>
+            <Link href={langSwitch("es")} className={currentLang === "es" ? "header__lang-active" : ""}>ES</Link>
+          </span>
+        </nav>
+
+        <button
+          className="header__menu-btn"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle menu"
+        >
+          <span style={mobileOpen ? { transform: "rotate(45deg) translate(4px, 4px)" } : {}} />
+          <span style={mobileOpen ? { opacity: 0 } : {}} />
+          <span style={mobileOpen ? { transform: "rotate(-45deg) translate(4px, -4px)" } : {}} />
+        </button>
       </header>
 
-      {/* Mobile Nav Overlay */}
       <div className={`mobile-nav ${mobileOpen ? "mobile-nav--open" : ""}`}>
         {links.map((l) => (
           <Link key={l.base} href={l.href} onClick={() => setMobileOpen(false)}>
@@ -139,29 +111,11 @@ export default function Header({
           </Link>
         ))}
         <div className="mobile-nav__lang">
-          <Link
-            href={langSwitch("en")}
-            className={currentLang === "en" ? "mobile-nav__lang-active" : ""}
-            onClick={() => setMobileOpen(false)}
-          >
-            EN
-          </Link>
+          <Link href={langSwitch("en")} className={currentLang === "en" ? "mobile-nav__lang-active" : ""} onClick={() => setMobileOpen(false)}>EN</Link>
           <span className="mobile-nav__lang-divider">/</span>
-          <Link
-            href={langSwitch("ja")}
-            className={currentLang === "ja" ? "mobile-nav__lang-active" : ""}
-            onClick={() => setMobileOpen(false)}
-          >
-            日本語
-          </Link>
+          <Link href={langSwitch("ja")} className={currentLang === "ja" ? "mobile-nav__lang-active" : ""} onClick={() => setMobileOpen(false)}>日本語</Link>
           <span className="mobile-nav__lang-divider">/</span>
-          <Link
-            href={langSwitch("es")}
-            className={currentLang === "es" ? "mobile-nav__lang-active" : ""}
-            onClick={() => setMobileOpen(false)}
-          >
-            ES
-          </Link>
+          <Link href={langSwitch("es")} className={currentLang === "es" ? "mobile-nav__lang-active" : ""} onClick={() => setMobileOpen(false)}>ES</Link>
         </div>
       </div>
     </>

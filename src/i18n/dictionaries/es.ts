@@ -11,11 +11,12 @@ const es = {
   },
   footer: {
     logo: "Japan Trading 株式会社",
-    copyright: "© 2026 Japan Trading Ltd. Todos los derechos reservados.",
+    copyright: "© 2026 Japan Trading Co., Ltd. Todos los derechos reservados.",
+    tagline: "Conectando a los importadores del mundo con productores ocultos y productos extraordinarios.",
   },
   metadata: {
     home: {
-      title: "Japan Trading Ltd. | Conectando el mundo con la excelencia latinoamericana",
+      title: "Japan Trading Co., Ltd. | Conectando el mundo con la excelencia latinoamericana",
       description: "Japan Trading株式会社 conecta a importadores globales con productos agrícolas y marinos excepcionales de América Latina.",
     },
     about: { title: "Nosotros" },
@@ -29,6 +30,11 @@ const es = {
   },
   home: {
     heroTagline: "Conectando el Mundo con la Excelencia Oculta",
+    heroEyebrow: "Tokyo · Latin America",
+    heroTitleLead: "Desde América Latina",
+    heroTitleEm: "al Mundo.",
+    heroSub: "Conectamos a productores de alimentos excepcionales de América Latina — agrícolas y marinos — con importadores y compradores de todo el mundo, con Japón en el centro.",
+    heroCta: "Explora nuestro negocio",
     scroll: "Scroll",
     mission: {
       label: "Nuestra Misión",
@@ -36,13 +42,13 @@ const es = {
       description: "Japan Trading tiende un puente entre los excepcionales productores agrícolas y marinos de América Latina y los importadores globales que los buscan. Creemos que detrás de cada producto excepcional hay una historia de dedicación, tierra y oficio \u2014 y esa historia merece ser contada.",
     },
     business: {
-      label: "Lo Que Hacemos",
-      title: "Nuestro Negocio",
-      subtitle: "Cuatro pilares integrados que conectan a los productores latinoamericanos con los mercados globales \u2014 con Japón en el centro.",
+      label: "Nuestro Negocio",
+      title: "Lo Que Hacemos",
+      subtitle: "Tres pilares integrados que conectan a los productores latinoamericanos con los mercados globales \u2014 con Japón en el centro.",
       cards: [
         {
           number: "01",
-          title: "Comercio",
+          title: "Comercio de Alimentos",
           text: "Conectando productos agrícolas y marinos latinoamericanos con casas comerciales e importadores de alimentos en todo el mundo.",
           link: "Más información",
         },
@@ -54,12 +60,6 @@ const es = {
         },
         {
           number: "03",
-          title: "Apoyo en Exposiciones",
-          text: "Servicio integral para empresas latinoamericanas que exponen en FOODEX Japan, el Supermarket Trade Show y otros eventos.",
-          link: "Más información",
-        },
-        {
-          number: "04",
           title: "Consultoría para el Mercado Japonés",
           text: "Consultoría integral para empresas latinoamericanas que ingresan al mercado japonés \u2014 desde la constitución de la empresa hasta su expansión.",
           link: "Más información",
@@ -147,11 +147,11 @@ const es = {
     hero: {
       label: "Nuestro Negocio",
       title: "Comercio con Propósito",
-      subtitle: "Cuatro pilares integrados que conectan a los productores latinoamericanos con los mercados globales.",
+      subtitle: "Tres pilares integrados que conectan a los productores latinoamericanos con los mercados globales.",
     },
     trading: {
       number: "01",
-      title: "Comercio",
+      title: "Comercio de Alimentos",
       text1: "En el núcleo de Japan Trading se encuentra nuestro negocio de comercio internacional. Conectamos productos agrícolas y marinos latinoamericanos con casas comerciales e importadores de alimentos en todo el mundo.",
       text2: "Desde el abastecimiento y la verificación de calidad hasta la logística, la documentación y el cumplimiento normativo, gestionamos cada etapa del ciclo comercial con precisión. Nuestras profundas relaciones con productores en toda América Latina nos permiten obtener productos de calidad excepcional \u2014 muchos de los cuales permanecen desconocidos para las cadenas de suministro convencionales.",
       imageAlt: "Granja marina con redes circulares en aguas costeras",
@@ -179,7 +179,7 @@ const es = {
       mapAlt: "Mapa de América Latina que abarca 10.000 km desde México hasta Tierra del Fuego",
     },
     consulting: {
-      number: "04",
+      number: "03",
       title: "Consultoría para el Mercado Japonés",
       text: "Consultoría estratégica para empresas latinoamericanas que buscan establecerse y crecer en el mercado japonés. Desde la constitución de la empresa y la investigación de mercado hasta la selección de socios y el desarrollo de negocio.",
       cta: "Conozca la Consultoría",
@@ -304,12 +304,20 @@ const es = {
       title: "Empresa",
       subtitle: "Japan Trading\u682a\u5f0f\u4f1a\u793e",
     },
-    companyName: { label: "Razón Social", value: "Japan Trading\u682a\u5f0f\u4f1a\u793e\nJapan Trading Ltd." },
-    headOffice: { label: "Sede Central", value: "4F Atlas Bldg. 1-5-10 AzabuJuban, Minato-ku, Tokio" },
-    established: { label: "Fundación", value: "1 de mayo de 2026" },
+    companyName: { label: "Razón Social", value: "Japan Trading\u682a\u5f0f\u4f1a\u793e\nJapan Trading Co., Ltd." },
+    headOffice: { label: "Sede Central", value: "Oak Hill 2F, 5-17-6 Roppongi, Minato-ku, Tokio\n(Reubicación en enero de 2027)" },
+    established: { label: "Fundación", value: "Mayo de 2026" },
     businessLines: {
       label: "Líneas de Negocio",
-      value: "Comercio internacional de productos agrícolas y marinos\nPlataforma de intermediación comercial (TerraMar)\nApoyo en exposiciones alimentarias en Japón\nConsultoría de entrada al mercado japonés",
+      value: "Comercio internacional de productos agrícolas y marinos\nPlataforma de intermediación comercial (TerraMar)\nConsultoría de entrada al mercado japonés",
+    },
+    access: {
+      label: "Acceso",
+      stations: [
+        { name: "Roppongi Station", lines: "Línea Hibiya / Línea Oedo", time: "6 min a pie" },
+        { name: "Azabu-Juban Station", lines: "Línea Namboku / Línea Oedo", time: "6 min a pie" },
+        { name: "Roppongi-itchome Station", lines: "Línea Namboku", time: "6 min a pie" },
+      ],
     },
   },
   contact: {
@@ -337,7 +345,7 @@ const es = {
         { value: "Dr.", label: "Dr." },
       ],
     },
-    office: { label: "Oficina", value: "4F Atlas Bldg. 1-5-10 AzabuJuban, Minato-ku, Tokio" },
+    office: { label: "Oficina", value: "Oak Hill 2F, 5-17-6 Roppongi, Minato-ku, Tokio" },
   },
   thankYou: {
     hero: {

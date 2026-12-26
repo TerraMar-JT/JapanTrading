@@ -19,7 +19,7 @@ export async function generateMetadata({
   return {
     title: {
       default: dict.metadata.home.title,
-      template: `%s | Japan Trading Ltd.`,
+      template: `%s | Japan Trading Co., Ltd.`,
     },
     description: dict.metadata.home.description,
   };
@@ -40,7 +40,7 @@ export default async function LangLayout({
       <HtmlLang lang={lang} />
       <Header lang={lang as Locale} nav={dict.nav} />
       {children}
-      <Footer lang={lang as Locale} dict={dict.footer} />
+      <Footer lang={lang as Locale} dict={dict.footer} nav={dict.nav} />
     </>
   );
 }
