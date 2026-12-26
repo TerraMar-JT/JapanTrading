@@ -117,8 +117,8 @@ h1,h2,h3,h4,h5,h6{font-weight:400;line-height:1.3}
 /* ============================================================ MISSION */
 .mission{padding:clamp(3.5rem,7vw,6rem) var(--gut);text-align:center;background:var(--paper-2);border-top:1px solid var(--line-soft)}
 .mission__wrap{max-width:860px;margin:0 auto}
-.mission__mark{width:1px;height:64px;background:var(--line);margin:0 auto 2.4rem}
-.mission__quote{font-family:var(--serif);font-weight:300;font-size:clamp(1.8rem,4vw,3.3rem);line-height:1.28;margin:2.2rem 0;color:var(--ink)}
+.mission__mark{width:1px;height:38px;background:var(--line);margin:0 auto 1.4rem}
+.mission__quote{font-family:var(--serif);font-weight:300;font-size:clamp(1.8rem,4vw,3.3rem);line-height:1.28;margin:1.4rem 0;color:var(--ink)}
 .mission__quote em{font-style:italic;color:var(--forest)}
 .mission__desc{max-width:620px;margin:0 auto;color:var(--ink-soft);font-size:1rem;line-height:1.95}
 
@@ -146,7 +146,7 @@ h1,h2,h3,h4,h5,h6{font-weight:400;line-height:1.3}
 #corridor.panel{align-items:flex-start}
 #corridor .panel__inner{padding-top:clamp(5rem,10vh,8rem)}
 .corridor__text p{color:rgba(234,230,221,.8);font-size:.98rem;line-height:1.95;margin-top:1.2rem;max-width:46ch}
-.corridor__big{font-family:var(--display-num);font-weight:400;font-size:clamp(3.2rem,7.5vw,5.6rem);line-height:1.02;color:#fff;margin:.4rem 0 .2rem;letter-spacing:.005em}
+.corridor__big{font-family:var(--display-num);font-weight:400;font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.05;color:#fff;margin:.4rem 0 .2rem;letter-spacing:.005em}
 .corridor__big small{display:block;font-size:.9rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-family:var(--sans);font-weight:500;margin-top:1rem}
 .corridor__hi{margin-top:2rem;padding:1.1rem 1.6rem;border-left:2px solid var(--terra);font-family:var(--serif);font-style:italic;font-size:1.25rem;color:#fff;line-height:1.5}
 .corridor__map{display:flex;align-items:center;justify-content:center}
@@ -266,7 +266,7 @@ h1,h2,h3,h4,h5,h6{font-weight:400;line-height:1.3}
 
 /* ============================================================ CONTACT FORM */
 .contact-intro{max-width:720px;margin:0 auto clamp(2.5rem,4vw,3.5rem);text-align:center;color:var(--ink-soft);font-size:1rem;line-height:1.95}
-.contact-form{max-width:720px;margin:0 auto}
+.contact-form{max-width:560px;margin:0 auto}
 .contact-form__actions{text-align:center;margin-top:1.8rem}
 .contact-form__actions .btn{margin-top:0;font-size:.8rem;padding:1.35em 4.2em}
 .contact-form__row{display:flex;gap:1.5rem}

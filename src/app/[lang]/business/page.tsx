@@ -65,6 +65,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ lang:
               </div>
               <p>{t.corridor.text1}</p>
               <p>{t.corridor.text2}</p>
+              <p>{t.corridor.text3}</p>
             </div>
             <div className="corridor__map">
               <Image src="/latin_america_transparent.png" alt={t.corridor.mapAlt} width={460} height={600} style={{ width: "100%", maxWidth: "460px", height: "auto" }} />

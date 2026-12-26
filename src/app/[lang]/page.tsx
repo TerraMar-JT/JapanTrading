@@ -16,7 +16,7 @@ const slides = [
   { src: "/cherries.png", cap: "Cherries · Andean orchard" },
   { src: "/seafood.jpeg", cap: "Sustainable seafood" },
   { src: "/slide-2.jpeg", cap: "Salt terraces · Peru" },
-  { src: "/coffee-harvest.jpeg", cap: "Coffee harvest" },
+  { src: "/coffee-clouds.png", cap: "Coffee farms under the clouds" },
   { src: "/slide-7.jpeg", cap: "Andean valleys & orchards" },
   { src: "/slide-3.jpg", cap: "Coffee plantations" },
 ];
@@ -125,7 +125,6 @@ export default function Home({
             <Image src={s.src} alt="" fill priority={i === 0} sizes="100vw" style={{ objectFit: "cover" }} />
           </div>
         ))}
-        <div className="hero__frame" />
         <div className="hero__inner">
           <h1 className="display hero__title">
             {h.heroTitleLead}
@@ -201,6 +200,7 @@ export default function Home({
                     <div className="corridor__big">10,000 km<small>Supply Corridor</small></div>
                     <p>{h.corridor.text1}</p>
                     <p>{h.corridor.text2}</p>
+                    <p>{h.corridor.text3}</p>
                     <div className="corridor__hi">{h.corridor.highlight}</div>
                   </div>
                   <div className="corridor__map">
