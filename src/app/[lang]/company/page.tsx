@@ -25,7 +25,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ lang: 
           <h1 className="phero__title">{t.hero.title}</h1>
           <p className="phero__sub">{t.hero.subtitle}</p>
         </div>
-        <div className="phero__band" style={{ maxWidth: "640px", aspectRatio: "1994 / 789" }}>
+        <div className="phero__band" style={{ maxWidth: "640px", aspectRatio: "1994 / 789", height: "auto" }}>
           <Image src="/residential.png" alt="" width={640} height={253} sizes="(max-width:640px) 100vw, 640px" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </div>
       </section>
