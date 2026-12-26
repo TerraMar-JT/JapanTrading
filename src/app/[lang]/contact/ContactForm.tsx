@@ -14,6 +14,7 @@ type FormTranslations = {
 export default function ContactForm({ form }: { form: FormTranslations }) {
   return (
     <form
+      className="contact-form"
       name="contact"
       method="POST"
       data-netlify="true"

@@ -18,7 +18,7 @@ const slides = [
   { src: "/slide-2.jpeg", cap: "Salt terraces · Peru" },
   { src: "/coffee-clouds.png", cap: "Coffee farms under the clouds" },
   { src: "/slide-7.jpeg", cap: "Andean valleys & orchards" },
-  { src: "/slide-3.jpg", cap: "Coffee plantations" },
+  { src: "/coffee-harvest-2.jpeg", cap: "Coffee cherries" },
 ];
 
 const bizMedia = [
@@ -27,7 +27,7 @@ const bizMedia = [
   { img: "/tokyo-skyline.jpg", top: false, path: "/consulting" },
 ];
 
-const PANELS = 4;
+const PANELS = 3;
 
 export default function Home({
   params: paramsPromise,
@@ -249,23 +249,18 @@ export default function Home({
               </div>
             </section>
 
-            {/* Panel 4: Contact */}
-            <section className="panel panel--contact" id="contact-cta">
-              <div className="panel__inner">
-                <div className="contact-panel">
-                  <span className="eyebrow eyebrow--center">{h.contact.label}</span>
-                  <h2 className="p-title">{h.contact.title}</h2>
-                  <p className="p-sub" style={{ margin: "0 auto" }}>{h.contact.text}</p>
-                  <Link className="contact-panel__btn" href={href("/contact")}>{h.contact.cta}</Link>
-                </div>
-              </div>
-            </section>
-
           </div>
         </div>
       </div>
       <div ref={progressRef} className="hscroll__progress" />
       <span ref={countRef} className="hscroll__count"><b>01</b> / {String(PANELS).padStart(2, "0")}</span>
+
+      {/* ===== CONTACT CTA (compact, flows into footer) ===== */}
+      <section className="cta-band cta-band--paper">
+        <h2 className="h2">{h.contact.title}</h2>
+        <p>{h.contact.text}</p>
+        <Link className="btn" href={href("/contact")}>{h.contact.cta}</Link>
+      </section>
     </main>
   );
 }

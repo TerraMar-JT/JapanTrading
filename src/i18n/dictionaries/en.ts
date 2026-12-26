@@ -160,7 +160,7 @@ const en = {
     terramar: {
       number: "02",
       title: "TerraMar Platform",
-      text: "TerraMar is Japan Trading's proprietary online platform for Latin American food trade. Buyers search by product category, raw material, region, or production method and discover not just specifications, but the producer behind each product \u2014 their philosophy, craft, and quality standards. Every listing is vetted for quality and export-readiness before it goes live, and buyers can connect and negotiate directly, with Japan Trading supporting each introduction from first contact through to contract.",
+      text: "TerraMar is Japan Trading's proprietary online platform for Latin American food trade. Buyers search by product category, raw material, region, or production method and discover not just specifications, but the producer behind each product \u2014 their philosophy, craft, and quality standards. Every listing is vetted for quality and export-readiness before it goes live, and buyers can connect and negotiate directly on the platform.",
       cta: "Learn about TerraMar",
       imageAlt: "Worker hand-picking ripe coffee cherries on a Latin American plantation",
     },

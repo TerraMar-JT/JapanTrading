@@ -160,7 +160,7 @@ const es = {
     terramar: {
       number: "02",
       title: "Plataforma TerraMar",
-      text: "TerraMar es la plataforma online propia de Japan Trading para el comercio de alimentos de América Latina. Los compradores buscan por categoría de producto, materia prima, región o método de producción, y descubren no solo las especificaciones, sino al productor detrás de cada producto \u2014 su filosofía, su oficio y sus estándares de calidad. Cada listado se verifica en calidad y preparación para la exportación antes de publicarse, y los compradores pueden conectar y negociar directamente, con Japan Trading apoyando cada presentación desde el primer contacto hasta el contrato.",
+      text: "TerraMar es la plataforma online propia de Japan Trading para el comercio de alimentos de América Latina. Los compradores buscan por categoría de producto, materia prima, región o método de producción, y descubren no solo las especificaciones, sino al productor detrás de cada producto \u2014 su filosofía, su oficio y sus estándares de calidad. Cada listado se verifica en calidad y preparación para la exportación antes de publicarse, y los compradores pueden conectar y negociar directamente en la plataforma.",
       cta: "Conozca TerraMar",
       imageAlt: "Trabajador recogiendo a mano cerezas de café maduras en una plantación latinoamericana",
     },
