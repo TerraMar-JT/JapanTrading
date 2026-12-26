@@ -14,6 +14,7 @@ type FormTranslations = {
 export default function ContactForm({ form }: { form: FormTranslations }) {
   return (
     <form
+      className="contact-form"
       name="contact"
       method="POST"
       data-netlify="true"
@@ -83,9 +84,11 @@ export default function ContactForm({ form }: { form: FormTranslations }) {
         <textarea className="contact-form__textarea" id="message" name="message" rows={6} required />
       </div>
 
-      <button className="contact__cta" type="submit">
-        {form.send}
-      </button>
+      <div className="contact-form__actions">
+        <button className="btn" type="submit">
+          {form.send}
+        </button>
+      </div>
     </form>
   );
 }

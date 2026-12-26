@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import FadeIn from "@/app/components/FadeIn";
 import PageHero from "@/app/components/PageHero";
@@ -14,60 +13,57 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function ConsultingPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  const locale = lang as Locale;
-  const dict = await getDictionary(locale);
+  const dict = await getDictionary(lang as Locale);
   const t = dict.consulting;
 
   return (
     <main>
-      <PageHero label={t.hero.label} title={t.hero.title} subtitle={t.hero.subtitle} />
+      <PageHero label={t.hero.label} title={t.hero.title} subtitle={t.hero.subtitle} band="/ginza-wako.png" />
 
+      {/* INTRO */}
       <section className="section">
-        <div className="container">
-          <div className="split-section">
-            <div className="split-section__image">
-              <FadeIn>
-                <Image src="/tokyo-skyline.png" alt={t.intro.imageAlt} width={600} height={400} style={{ width: "100%", height: "auto", borderRadius: "4px" }} />
-              </FadeIn>
+        <FadeIn>
+          <div className="wrap split">
+            <div className="split__img">
+              <Image src="/tokyo-skyline.jpg" alt={t.intro.imageAlt} width={800} height={600} style={{ width: "100%", height: "100%" }} />
             </div>
-            <div className="split-section__text">
-              <FadeIn>
-                <p className="section__text">{t.intro.text}</p>
-              </FadeIn>
+            <div className="split__text">
+              <span className="eyebrow">{t.hero.label}</span>
+              <h2 className="h2" style={{ marginBottom: "1.2rem" }}>{t.hero.title}</h2>
+              <p className="lead">{t.intro.text}</p>
             </div>
           </div>
-        </div>
+        </FadeIn>
       </section>
 
-      <section className="section section--warm">
-        <div className="container">
-          <FadeIn>
-            <p className="section__label">{t.services.label}</p>
-            <h2 className="section__title">{t.services.title}</h2>
-          </FadeIn>
-          <div className="consulting__grid">
+      {/* HOW WE SUPPORT YOU */}
+      <section className="section section--white">
+        <FadeIn>
+          <div className="sec-head sec-head--center">
+            <span className="eyebrow">{t.services.label}</span>
+            <h2 className="h2">{t.services.title}</h2>
+          </div>
+        </FadeIn>
+        <FadeIn>
+          <div className="services-grid">
             {t.services.items.map((item, i) => (
-              <FadeIn key={i}>
-                <div className="consulting__card">
-                  <h4 className="consulting__card-title">{item.title}</h4>
-                  <p className="consulting__card-text">{item.text}</p>
-                </div>
-              </FadeIn>
+              <div className="service" key={i}>
+                <span className="service__num">{`0${i + 1}`}</span>
+                <h3 className="service__title">{item.title}</h3>
+                <p className="service__text">{item.text}</p>
+              </div>
             ))}
           </div>
-        </div>
+        </FadeIn>
       </section>
 
-      <section className="section">
-        <div className="container--narrow">
-          <FadeIn>
-            <div style={{ textAlign: "center" }}>
-              <h2 className="section__title">{t.cta.title}</h2>
-              <p className="section__text" style={{ textAlign: "center", maxWidth: "560px", margin: "0 auto" }}>{t.cta.text}</p>
-              <Link href={localizedHref("/contact", locale)} className="contact__cta">{t.cta.button}</Link>
-            </div>
-          </FadeIn>
-        </div>
+      {/* CTA */}
+      <section className="cta-band cta-band--sumi">
+        <FadeIn>
+          <span className="eyebrow eyebrow--center">{t.cta.title}</span>
+          <h2 className="h2">{t.cta.text}</h2>
+          <a className="btn btn--gold" href={localizedHref("/contact", lang as Locale)}>{t.cta.button}</a>
+        </FadeIn>
       </section>
     </main>
   );

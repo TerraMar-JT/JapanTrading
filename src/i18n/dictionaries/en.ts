@@ -11,11 +11,12 @@ const en = {
   },
   footer: {
     logo: "Japan Trading 株式会社",
-    copyright: "© 2026 Japan Trading Ltd. All rights reserved.",
+    copyright: "© 2026 Japan Trading Co., Ltd. All rights reserved.",
+    tagline: "Connecting the world’s importers with hidden producers and extraordinary products.",
   },
   metadata: {
     home: {
-      title: "Japan Trading Ltd. | Connecting the World with Latin American Excellence",
+      title: "Japan Trading Co., Ltd. | Connecting the World with Latin American Excellence",
       description: "Japan Trading株式会社 connects global importers with exceptional Latin American agricultural and marine products.",
     },
     about: { title: "About" },
@@ -29,6 +30,11 @@ const en = {
   },
   home: {
     heroTagline: "Connecting the World with Hidden Excellence",
+    heroEyebrow: "Tokyo · Latin America",
+    heroTitleLead: "From Latin America",
+    heroTitleEm: "to the World.",
+    heroSub: "We connect exceptional Latin American food producers — agricultural and marine — with importers and buyers worldwide, with Japan at the centre.",
+    heroCta: "Explore our business",
     scroll: "Scroll",
     mission: {
       label: "Our Mission",
@@ -36,13 +42,13 @@ const en = {
       description: "Japan Trading bridges the distance between exceptional Latin American agricultural and marine producers and the global importers who seek them. We believe that behind every outstanding product lies a story of dedication, land, and craft \u2014 and that story deserves to be told.",
     },
     business: {
-      label: "What We Do",
-      title: "Our Business",
-      subtitle: "Four integrated pillars that connect Latin American producers with global markets \u2014 with Japan at the centre.",
+      label: "Our Business",
+      title: "What we do",
+      subtitle: "Three integrated pillars that connect Latin American producers with global markets \u2014 with Japan at the centre.",
       cards: [
         {
           number: "01",
-          title: "Trading",
+          title: "Food Trading",
           text: "Connecting Latin American agricultural and marine products with trading houses and food importers worldwide.",
           link: "Learn more",
         },
@@ -54,12 +60,6 @@ const en = {
         },
         {
           number: "03",
-          title: "Exhibition Support",
-          text: "Full-service support for Latin American companies exhibiting at FOODEX Japan, the Supermarket Trade Show, and more.",
-          link: "Learn more",
-        },
-        {
-          number: "04",
           title: "Japan Market Consulting",
           text: "Comprehensive consulting for Latin American companies entering the Japanese market \u2014 from company formation to expansion.",
           link: "Learn more",
@@ -71,6 +71,7 @@ const en = {
       title: "A Vast 10,000 km Supply Corridor",
       text1: "Latin America stretches approximately 10,000 kilometres from north to south \u2014 more than 25 times the length of the Japanese archipelago. This extraordinary span crosses nearly every climate zone on earth.",
       text2: "From arid deserts and tropical rainforests to temperate grasslands and subpolar waters, this diversity of environments produces an unmatched range of agricultural and marine products \u2014 available year-round.",
+      text3: "Because this reach spans so many climates, when one region is between harvests another is at its peak \u2014 letting us offer a stable, year-round supply of coffee, cacao, fruit, grains, and seafood.",
       highlight: "Year-round supply powered by Latin America\u2019s diverse climates and waters.",
       mapAlt: "Map of Latin America spanning 10,000 km from Mexico to Tierra del Fuego",
     },
@@ -146,12 +147,12 @@ const en = {
   business: {
     hero: {
       label: "Our Business",
-      title: "Trading with Purpose",
-      subtitle: "Four integrated pillars connecting Latin American producers with global markets.",
+      title: "Solutions for Your Goals",
+      subtitle: "Three integrated pillars connecting Latin American producers with global markets.",
     },
     trading: {
       number: "01",
-      title: "Trading",
+      title: "Food Trading",
       text1: "At the core of Japan Trading is our international trading business. We connect Latin American agricultural and marine products with trading houses and food importers around the world.",
       text2: "From sourcing and quality verification to logistics, documentation, and regulatory compliance, we manage every stage of the trade cycle with precision. Our deep relationships with producers across Latin America allow us to source products of exceptional quality \u2014 many of which remain unknown to conventional supply chains.",
       imageAlt: "Marine fish farm with circular net pens in coastal waters",
@@ -159,7 +160,7 @@ const en = {
     terramar: {
       number: "02",
       title: "TerraMar Platform",
-      text: "Our proprietary business matching platform connects Latin American producers directly with global buyers. TerraMar goes beyond simple product listings \u2014 it introduces producers, their philosophy, and what makes each product exceptional.",
+      text: "TerraMar is Japan Trading's proprietary online platform for Latin American food trade. Buyers search by product category, raw material, region, or production method and discover not just specifications, but the producer behind each product \u2014 their philosophy, craft, and quality standards. Every listing is vetted for quality and export-readiness before it goes live, and buyers can connect and negotiate directly on the platform.",
       cta: "Learn about TerraMar",
       imageAlt: "Worker hand-picking ripe coffee cherries on a Latin American plantation",
     },
@@ -175,11 +176,12 @@ const en = {
       title: "A Vast 10,000 km Supply Corridor",
       text1: "Latin America stretches approximately 10,000 kilometres from north to south \u2014 more than 25 times the length of the Japanese archipelago. This extraordinary span crosses nearly every climate zone on earth.",
       text2: "From arid deserts and tropical rainforests to temperate grasslands and subpolar waters, this diversity of environments produces an unmatched range of agricultural and marine products \u2014 available year-round.",
+      text3: "Because this reach spans so many climates, when one region is between harvests another is at its peak \u2014 letting us offer a stable, year-round supply of coffee, cacao, fruit, grains, and seafood.",
       highlight: "Year-round supply powered by Latin America\u2019s diverse climates and waters.",
       mapAlt: "Map of Latin America spanning 10,000 km from Mexico to Tierra del Fuego",
     },
     consulting: {
-      number: "04",
+      number: "03",
       title: "Japan Market Consulting",
       text: "Strategic consulting for Latin American companies seeking to establish and grow their presence in the Japanese market. From company formation and market research to partner selection and business development.",
       cta: "Learn about Consulting",
@@ -304,12 +306,20 @@ const en = {
       title: "Company",
       subtitle: "Japan Trading\u682a\u5f0f\u4f1a\u793e",
     },
-    companyName: { label: "Company Name", value: "Japan Trading\u682a\u5f0f\u4f1a\u793e\nJapan Trading Ltd." },
-    headOffice: { label: "Head Office", value: "4F Atlas Bldg. 1-5-10 AzabuJuban, Minato-ku, Tokyo" },
-    established: { label: "Established", value: "May 1, 2026" },
+    companyName: { label: "Company Name", value: "Japan Trading\u682a\u5f0f\u4f1a\u793e\nJapan Trading Co., Ltd." },
+    headOffice: { label: "Head Office", value: "Oak Hill 2F, 5-17-6 Roppongi, Minato-ku, Tokyo\n(Relocating January 2027)" },
+    established: { label: "Established", value: "May 2026" },
     businessLines: {
       label: "Business Lines",
-      value: "International trading of agricultural and marine products\nBusiness matching platform (TerraMar)\nFood exhibition support in Japan\nJapan market entry consulting",
+      value: "International trading of agricultural and marine products\nBusiness matching platform (TerraMar)\nJapan market entry consulting",
+    },
+    access: {
+      label: "Access",
+      stations: [
+        { name: "Roppongi Station", lines: "Hibiya Line / Oedo Line", time: "6 min walk" },
+        { name: "Azabu-Juban Station", lines: "Namboku Line / Oedo Line", time: "6 min walk" },
+        { name: "Roppongi-itchome Station", lines: "Namboku Line", time: "6 min walk" },
+      ],
     },
   },
   contact: {
@@ -337,7 +347,7 @@ const en = {
         { value: "Dr.", label: "Dr." },
       ],
     },
-    office: { label: "Office", value: "4F Atlas Bldg. 1-5-10 AzabuJuban, Minato-ku, Tokyo" },
+    office: { label: "Office", value: "Oak Hill 2F, 5-17-6 Roppongi, Minato-ku, Tokyo" },
   },
   thankYou: {
     hero: {

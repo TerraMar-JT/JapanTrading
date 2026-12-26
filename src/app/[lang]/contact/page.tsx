@@ -21,28 +21,22 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
       <PageHero label={t.hero.label} title={t.hero.title} subtitle={t.hero.subtitle} />
 
       <section className="section">
-        <div className="container--narrow">
-          <FadeIn>
-            <p className="section__text" style={{ textAlign: "center", maxWidth: "600px", margin: "0 auto var(--space-2xl)" }}>
-              {t.intro}
-            </p>
-          </FadeIn>
+        <FadeIn>
+          <p className="contact-intro">{t.intro}</p>
+        </FadeIn>
 
-          <FadeIn>
-            <ContactForm form={t.form} />
-          </FadeIn>
+        <FadeIn>
+          <ContactForm form={t.form} />
+        </FadeIn>
 
-          {t.office.value && (
-            <FadeIn>
-              <div className="company__table company__table--light" style={{ maxWidth: "700px", margin: "var(--space-3xl) auto 0" }}>
-                <div className="company__row company__row--light">
-                  <p className="company__label company__label--light">{t.office.label}</p>
-                  <p className="company__value company__value--light">{t.office.value}</p>
-                </div>
-              </div>
-            </FadeIn>
-          )}
-        </div>
+        <FadeIn>
+          <div className="contact-info">
+            <div>
+              <h4>{t.office.label}</h4>
+              <p>{t.office.value}</p>
+            </div>
+          </div>
+        </FadeIn>
       </section>
     </main>
   );

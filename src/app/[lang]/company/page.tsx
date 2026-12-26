@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import FadeIn from "@/app/components/FadeIn";
 import PageHero from "@/app/components/PageHero";
 import { type Locale } from "@/i18n/config";
@@ -14,66 +15,67 @@ export default async function CompanyPage({ params }: { params: Promise<{ lang: 
   const { lang } = await params;
   const dict = await getDictionary(lang as Locale);
   const t = dict.company;
+  const mapQuery = encodeURIComponent("東京都港区六本木5-17-6 オークヒルアパートメンツ");
 
   return (
     <main>
-      <PageHero label={t.hero.label} title={t.hero.title} subtitle={t.hero.subtitle} />
+      <section className="phero">
+        <div className="phero__inner fade-in fade-in--visible">
+          <p className="eyebrow phero__label">{t.hero.label}</p>
+          <h1 className="phero__title">{t.hero.title}</h1>
+          <p className="phero__sub">{t.hero.subtitle}</p>
+        </div>
+        <div className="phero__band" style={{ maxWidth: "640px", aspectRatio: "1994 / 789", height: "auto", marginTop: "0.4rem" }}>
+          <Image src="/residential.png" alt="" width={640} height={253} sizes="(max-width:640px) 100vw, 640px" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </div>
+      </section>
 
+      {/* INFO TABLE */}
       <section className="section">
-        <div className="container">
-          <FadeIn>
-            <div className="company__table company__table--light">
-              {/* Company Name */}
-              <div className="company__row company__row--light">
-                <p className="company__label company__label--light">{t.companyName.label}</p>
-                <p className="company__value company__value--light">
-                  {t.companyName.value.split("\n").map((line, i) => (
-                    <span key={i}>{line}{i < t.companyName.value.split("\n").length - 1 && <br />}</span>
-                  ))}
-                </p>
-              </div>
-
-              {/* Head Office */}
-              <div className="company__row company__row--light">
-                <p className="company__label company__label--light">{t.headOffice.label}</p>
-                <p className="company__value company__value--light">{t.headOffice.value}</p>
-              </div>
-
-              {/* Map */}
-              <div className="company__row company__row--light company__row--map">
-                <p className="company__label company__label--light"></p>
-                <div className="company__value company__value--light">
+        <FadeIn>
+          <div className="infotable">
+            <div className="inforow">
+              <div className="inforow__label">{t.companyName.label}</div>
+              <div className="inforow__value">{t.companyName.value}</div>
+            </div>
+            <div className="inforow">
+              <div className="inforow__label">{t.headOffice.label}</div>
+              <div className="inforow__value">{t.headOffice.value}</div>
+            </div>
+            <div className="inforow">
+              <div className="inforow__label">{t.established.label}</div>
+              <div className="inforow__value">{t.established.value}</div>
+            </div>
+            <div className="inforow">
+              <div className="inforow__label">{t.businessLines.label}</div>
+              <div className="inforow__value">{t.businessLines.value}</div>
+            </div>
+            <div className="inforow">
+              <div className="inforow__label">{t.access.label}</div>
+              <div className="inforow__value" style={{ whiteSpace: "normal" }}>
+                <div className="company-map">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3242.2!2d139.7367!3d35.6537!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b9b4475a521%3A0x7e0dd6b3b7e6a3e0!2z6bq75biD5Y2B55Wq6aeF!5e0!3m2!1sja!2sjp!4v1"
-                    width="100%"
-                    height="300"
-                    style={{ border: 0, borderRadius: "4px" }}
-                    allowFullScreen
+                    title={`Map — ${t.companyName.label}`}
+                    src={`https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Japan Trading Head Office Location"
                   />
                 </div>
-              </div>
-
-              {/* Established */}
-              <div className="company__row company__row--light">
-                <p className="company__label company__label--light">{t.established.label}</p>
-                <p className="company__value company__value--light">{t.established.value}</p>
-              </div>
-
-              {/* Business Lines */}
-              <div className="company__row company__row--light">
-                <p className="company__label company__label--light">{t.businessLines.label}</p>
-                <p className="company__value company__value--light">
-                  {t.businessLines.value.split("\n").map((line, i) => (
-                    <span key={i}>{line}{i < t.businessLines.value.split("\n").length - 1 && <br />}</span>
+                <div className="station-list">
+                  {t.access.stations.map((station, i) => (
+                    <div className="station" key={i}>
+                      <span>
+                        {station.name}
+                        <small>{station.lines}</small>
+                      </span>
+                      <b>{station.time}</b>
+                    </div>
                   ))}
-                </p>
+                </div>
               </div>
             </div>
-          </FadeIn>
-        </div>
+          </div>
+        </FadeIn>
       </section>
     </main>
   );

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import FadeIn from "@/app/components/FadeIn";
 import PageHero from "@/app/components/PageHero";
@@ -14,121 +13,82 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function BusinessPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  const locale = lang as Locale;
-  const dict = await getDictionary(locale);
+  const dict = await getDictionary(lang as Locale);
   const t = dict.business;
-  const href = (path: string) => localizedHref(path, locale);
 
   return (
     <main>
-      <PageHero label={t.hero.label} title={t.hero.title} subtitle={t.hero.subtitle} />
+      <PageHero label={t.hero.label} title={t.hero.title} subtitle={t.hero.subtitle} band="/cherries.png" />
 
-      {/* Trading */}
+      {/* 01 Food Trading */}
       <section className="section">
-        <div className="container">
-          <div className="split-section">
-            <div className="split-section__text">
-              <FadeIn>
-                <p className="business-card__number">{t.trading.number}</p>
-                <h2 className="section__title">{t.trading.title}</h2>
-                <p className="section__text">{t.trading.text1}</p>
-                <p className="section__text" style={{ marginTop: "1.5rem" }}>{t.trading.text2}</p>
-              </FadeIn>
+        <FadeIn>
+          <div className="wrap split">
+            <div className="split__img">
+              <Image src="/cargo-ship.png" alt={t.trading.imageAlt} width={800} height={600} style={{ width: "100%", height: "100%" }} />
             </div>
-            <div className="split-section__image">
-              <FadeIn>
-                <Image src="/marine-farm.png" alt={t.trading.imageAlt} width={600} height={400} style={{ width: "100%", height: "auto", borderRadius: "4px" }} />
-              </FadeIn>
+            <div className="split__text">
+              <span className="num">{t.trading.number}</span>
+              <h2 className="h2">{t.trading.title}</h2>
+              <p className="lead">{t.trading.text1}</p>
+              <p className="lead" style={{ marginTop: "1.2rem" }}>{t.trading.text2}</p>
             </div>
           </div>
-        </div>
+        </FadeIn>
       </section>
 
-      {/* TerraMar */}
-      <section className="section section--warm">
-        <div className="container">
-          <div className="split-section split-section--reverse">
-            <div className="split-section__image">
-              <FadeIn>
-                <Image src="/terramar-hero.png" alt={t.terramar.imageAlt} width={600} height={400} style={{ width: "100%", height: "auto", borderRadius: "4px" }} />
-              </FadeIn>
+      {/* 02 TerraMar */}
+      <section className="section section--white">
+        <FadeIn>
+          <div className="wrap split split--rev">
+            <div className="split__img split__img--shot">
+              <Image src="/terramar-1.png" alt={t.terramar.imageAlt} width={800} height={600} style={{ width: "100%", height: "auto" }} />
             </div>
-            <div className="split-section__text">
-              <FadeIn>
-                <p className="business-card__number">{t.terramar.number}</p>
-                <h2 className="section__title">{t.terramar.title}</h2>
-                <p className="section__text">{t.terramar.text}</p>
-                <Link href={href("/terramar")} className="section__cta">{t.terramar.cta}</Link>
-              </FadeIn>
+            <div className="split__text">
+              <span className="num">{t.terramar.number}</span>
+              <h2 className="h2">{t.terramar.title}</h2>
+              <p className="lead">{t.terramar.text}</p>
+              <a className="cta-line" href={localizedHref("/terramar", lang as Locale)}>{t.terramar.cta} &rarr;</a>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Exhibition */}
-      <section className="section">
-        <div className="container">
-          <div className="split-section">
-            <div className="split-section__text">
-              <FadeIn>
-                <p className="business-card__number">{t.exhibition.number}</p>
-                <h2 className="section__title">{t.exhibition.title}</h2>
-                <p className="section__text">{t.exhibition.text}</p>
-                <Link href={href("/exhibition")} className="section__cta">{t.exhibition.cta}</Link>
-              </FadeIn>
-            </div>
-            <div className="split-section__image">
-              <FadeIn>
-                <Image src="/exhibition-hero.png" alt={t.exhibition.imageAlt} width={600} height={400} style={{ width: "100%", height: "auto", borderRadius: "4px" }} />
-              </FadeIn>
-            </div>
-          </div>
-        </div>
+        </FadeIn>
       </section>
 
       {/* Corridor */}
-      <section className="section section--dark">
-        <div className="container">
-          <div className="corridor">
-            <div className="corridor__text">
-              <FadeIn>
-                <p className="section__label">{t.corridor.label}</p>
-                <h2 className="section__title">{t.corridor.title}</h2>
-                <p className="section__text">{t.corridor.text1}</p>
-                <p className="section__text" style={{ marginTop: "1.5rem" }}>{t.corridor.text2}</p>
-                <div className="corridor__highlight">
-                  <p>{t.corridor.highlight}</p>
-                </div>
-              </FadeIn>
+      <section className="section section--sumi">
+        <FadeIn>
+          <div className="wrap corridor">
+            <div>
+              <span className="eyebrow">{t.corridor.label}</span>
+              <div className="corridor__big" style={{ marginTop: "1rem" }}>
+                10,000 km<small>Supply Corridor</small>
+              </div>
+              <p>{t.corridor.text1}</p>
+              <p>{t.corridor.text2}</p>
+              <p>{t.corridor.text3}</p>
             </div>
             <div className="corridor__map">
-              <FadeIn>
-                <img src="/latin_america_transparent.png" alt={t.corridor.mapAlt} className="corridor__map-img" />
-              </FadeIn>
+              <Image src="/latin_america_transparent.png" alt={t.corridor.mapAlt} width={460} height={600} style={{ width: "100%", maxWidth: "460px", height: "auto" }} />
             </div>
           </div>
-        </div>
+        </FadeIn>
       </section>
 
-      {/* Consulting */}
-      <section className="section section--cream">
-        <div className="container">
-          <div className="split-section split-section--reverse">
-            <div className="split-section__image">
-              <FadeIn>
-                <Image src="/tokyo-skyline.png" alt={t.consulting.imageAlt} width={600} height={400} style={{ width: "100%", height: "auto", borderRadius: "4px" }} />
-              </FadeIn>
+      {/* 03 Japan Market Consulting */}
+      <section className="section section--white">
+        <FadeIn>
+          <div className="wrap split split--rev">
+            <div className="split__img">
+              <Image src="/tokyo-skyline.jpg" alt={t.consulting.imageAlt} width={800} height={600} style={{ width: "100%", height: "100%" }} />
             </div>
-            <div className="split-section__text">
-              <FadeIn>
-                <p className="business-card__number">{t.consulting.number}</p>
-                <h2 className="section__title">{t.consulting.title}</h2>
-                <p className="section__text">{t.consulting.text}</p>
-                <Link href={href("/consulting")} className="section__cta">{t.consulting.cta}</Link>
-              </FadeIn>
+            <div className="split__text">
+              <span className="num">{t.consulting.number}</span>
+              <h2 className="h2">{t.consulting.title}</h2>
+              <p className="lead">{t.consulting.text}</p>
+              <a className="cta-line" href={localizedHref("/consulting", lang as Locale)}>{t.consulting.cta} &rarr;</a>
             </div>
           </div>
-        </div>
+        </FadeIn>
       </section>
     </main>
   );
