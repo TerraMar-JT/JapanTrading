@@ -18,7 +18,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
 
   return (
     <main>
-      <PageHero label={t.hero.label} title={t.hero.title} subtitle={t.hero.subtitle} band="/about-band.jpeg" />
+      <PageHero label={t.hero.label} title={t.hero.title} subtitle={t.hero.subtitle} band="/about-plane.png" />
 
       {/* STORY */}
       <section className="section">
