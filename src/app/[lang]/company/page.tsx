@@ -15,6 +15,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ lang: 
   const { lang } = await params;
   const dict = await getDictionary(lang as Locale);
   const t = dict.company;
+  const mapQuery = encodeURIComponent("東京都港区六本木5-17-6 オークヒルアパートメンツ");
 
   return (
     <main>
@@ -55,7 +56,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ lang: 
                 <div className="company-map">
                   <iframe
                     title={`Map — ${t.companyName.label}`}
-                    src="https://maps.google.com/maps?q=35.6610096,139.7366858&z=17&output=embed"
+                    src={`https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   />

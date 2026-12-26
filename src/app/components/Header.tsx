@@ -71,7 +71,6 @@ export default function Header({
             Japan Trading
             <i className="dot" />
           </b>
-          <span>Tokyo · Latin America</span>
         </Link>
 
         <nav className="header__nav">

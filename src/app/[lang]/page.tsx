@@ -127,7 +127,6 @@ export default function Home({
         ))}
         <div className="hero__frame" />
         <div className="hero__inner">
-          <span className="eyebrow hero__eyebrow">{h.heroEyebrow}</span>
           <h1 className="display hero__title">
             {h.heroTitleLead}
             <br />

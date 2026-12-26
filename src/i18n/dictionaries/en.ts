@@ -146,7 +146,7 @@ const en = {
   business: {
     hero: {
       label: "Our Business",
-      title: "Trading with Purpose",
+      title: "Solutions, Side by Side",
       subtitle: "Three integrated pillars connecting Latin American producers with global markets.",
     },
     trading: {

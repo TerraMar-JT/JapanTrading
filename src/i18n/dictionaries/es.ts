@@ -146,7 +146,7 @@ const es = {
   business: {
     hero: {
       label: "Nuestro Negocio",
-      title: "Comercio con Propósito",
+      title: "Soluciones, a Su Lado",
       subtitle: "Tres pilares integrados que conectan a los productores latinoamericanos con los mercados globales.",
     },
     trading: {
