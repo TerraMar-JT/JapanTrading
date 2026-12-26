@@ -178,7 +178,6 @@ export default function Home({
       <section className="mission">
         <div className="mission__wrap">
           <FadeIn>
-            <div className="mission__mark" />
             <span className="eyebrow eyebrow--center">{h.mission.label}</span>
             <blockquote className="mission__quote">{h.mission.quote}</blockquote>
             <p className="mission__desc">{h.mission.description}</p>
