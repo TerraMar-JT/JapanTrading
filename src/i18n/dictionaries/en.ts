@@ -147,7 +147,7 @@ const en = {
   business: {
     hero: {
       label: "Our Business",
-      title: "Solutions, Built Around You",
+      title: "Solutions for Your Goals",
       subtitle: "Three integrated pillars connecting Latin American producers with global markets.",
     },
     trading: {

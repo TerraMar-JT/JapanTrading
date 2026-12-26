@@ -147,7 +147,7 @@ const es = {
   business: {
     hero: {
       label: "Nuestro Negocio",
-      title: "Soluciones a Su Medida",
+      title: "Soluciones para Sus Objetivos",
       subtitle: "Tres pilares integrados que conectan a los productores latinoamericanos con los mercados globales.",
     },
     trading: {
