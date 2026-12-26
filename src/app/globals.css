@@ -327,5 +327,9 @@ h1,h2,h3,h4,h5,h6{font-weight:400;line-height:1.3}
 /* ============================================================ JAPANESE / SPANISH ADJUSTMENTS */
 :lang(ja) .hero__title,:lang(ja) .phero__title,:lang(ja) .p-title,:lang(ja) .h2,:lang(ja) .mission__quote,:lang(ja) .biz-head h2{letter-spacing:.02em}
 :lang(ja) body{line-height:1.9}
-:lang(ja) .eyebrow,:lang(ja) .phero__label{font-size:.78rem;letter-spacing:.18em}
+:lang(ja) .eyebrow,:lang(ja) .phero__label{font-size:.64rem;letter-spacing:.1em}
+:lang(ja) .eyebrow::before{width:20px}
+:lang(ja) .footer__col h4,:lang(ja) .contact-form__label,:lang(ja) .inforow__label,:lang(ja) .contact-info h4{letter-spacing:.08em}
+:lang(ja) .header__nav a,:lang(ja) .btn,:lang(ja) .contact-panel__btn,:lang(ja) .hero__cta{letter-spacing:.08em}
+:lang(ja) .hero__caption{letter-spacing:.1em}
 :lang(ja) .mission__quote,:lang(ja) .mission__desc,:lang(ja) .phero__sub,:lang(ja) .p-sub,:lang(ja) .lead,:lang(ja) .bizp__text,:lang(ja) .feature-card__text,:lang(ja) .service__text{white-space:normal}
