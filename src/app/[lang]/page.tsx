@@ -101,7 +101,7 @@ export default function Home({
               <span className="eyebrow">{h.business.label}</span>
               <h2>{h.business.title}</h2>
             </div>
-            <a className="portal-btn" href="/client-portal/portal.html" aria-label="Client Portal login">
+            <a className="portal-btn" href="/portal" aria-label="Client Portal login">
               <span className="portal-btn__left">
                 <svg className="portal-btn__key" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <circle cx="7.5" cy="7.5" r="4" />

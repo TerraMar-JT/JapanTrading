@@ -18,6 +18,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|__forms|favicon\\.ico|apple-touch-icon\\.png|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp)$).*)",
+    "/((?!api|portal|client-portal|_next/static|_next/image|__forms|favicon\\.ico|apple-touch-icon\\.png|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp)$).*)",
   ],
 };
