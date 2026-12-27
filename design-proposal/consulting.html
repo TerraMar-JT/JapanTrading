@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Japan Trading — Consulting (Design Proposal)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+JP:wght@200;300;400;500&display=swap" rel="stylesheet" />
+<link href="assets/inner.css" rel="stylesheet" />
+</head>
+<body>
+
+<header class="header">
+  <a class="header__brand" href="index.html"><b>Japan Trading<i class="dot"></i></b></a>
+  <nav class="header__nav">
+    <a href="about.html">About</a><a href="business.html">Business</a><a href="terramar.html">TerraMar</a><a class="active" href="consulting.html">Consulting</a><a href="company.html">Company</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="header__lang"><b>EN</b> / 日本語 / ES</div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="phero">
+  <div class="phero__inner fade">
+    <span class="eyebrow phero__label">Consulting</span>
+    <h1 class="phero__title">Japan Market Entry &amp; Expansion</h1>
+    <p class="phero__sub">Strategic consulting for Latin American companies entering the Japanese market.</p>
+  </div>
+  <div class="phero__band fade"><img src="assets/ginza-wako.png" alt="" /></div>
+</section>
+
+<!-- INTRO -->
+<section class="section">
+  <div class="wrap split fade">
+    <div class="split__img"><img src="../public/tokyo-skyline.jpg" alt="Tokyo skyline at dusk" /></div>
+    <div class="split__text">
+      <span class="eyebrow">Your Partner on the Ground</span>
+      <h2 class="h2" style="margin-bottom:1.2rem">Entering Japan, with Confidence</h2>
+      <p class="lead">Entering the Japanese market requires more than ambition — it requires deep local knowledge, cultural fluency, and a trusted partner on the ground. Japan Trading provides comprehensive consulting services that guide Latin American companies through every stage of market entry and growth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE SUPPORT YOU -->
+<section class="section section--white">
+  <div class="sec-head sec-head--center fade">
+    <span class="eyebrow">Services</span>
+    <h2 class="h2">How We Support You</h2>
+  </div>
+  <div class="services-grid fade">
+    <div class="service"><span class="service__num">01</span><h3 class="service__title">Company Formation</h3><p class="service__text">End-to-end support for establishing a legal entity in Japan, including incorporation, registered office, and compliance requirements.</p></div>
+    <div class="service"><span class="service__num">02</span><h3 class="service__title">Market Research</h3><p class="service__text">In-depth analysis of the Japanese market landscape, consumer preferences, competitive environment, and regulatory considerations.</p></div>
+    <div class="service"><span class="service__num">03</span><h3 class="service__title">Sales Channel Development</h3><p class="service__text">Identification and development of distribution channels, retail partnerships, and wholesale relationships across Japan.</p></div>
+    <div class="service"><span class="service__num">04</span><h3 class="service__title">Partner Selection</h3><p class="service__text">Careful identification and vetting of local partners, distributors, and agents aligned with your brand values and commercial objectives.</p></div>
+    <div class="service"><span class="service__num">05</span><h3 class="service__title">Business Development</h3><p class="service__text">Ongoing support for market positioning, client acquisition, and strategic growth within the Japanese food and agriculture sector.</p></div>
+    <div class="service"><span class="service__num">06</span><h3 class="service__title">Local Entity Setup</h3><p class="service__text">Practical support for office establishment, staffing, banking, and day-to-day operational infrastructure in Japan.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band cta-band--sumi fade">
+  <span class="eyebrow eyebrow--center">Start Your Japan Journey</span>
+  <h2 class="h2">Every market entry begins with a conversation</h2>
+  <p>Let us understand your goals and design a path forward.</p>
+  <a class="btn btn--gold" href="contact.html">Contact Us</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <b>Japan Trading<i class="dot"></i></b>
+      <span>株式会社 · Tokyo</span>
+      <p>Connecting the world’s importers with hidden producers and extraordinary products.</p>
+    </div>
+    <div class="footer__cols">
+      <div class="footer__col"><h4>Company</h4><a href="about.html">About</a><a href="company.html">Company Profile</a><a href="contact.html">Contact</a></div>
+      <div class="footer__col"><h4>Business</h4><a href="business.html">Food Trading</a><a href="terramar.html">TerraMar</a><a href="consulting.html">Japan Consulting</a></div>
+      <div class="footer__col"><h4>Office</h4><a href="#">Oak Hill 2F<br>5-17-6 Roppongi<br>Minato-ku, Tokyo</a></div>
+    </div>
+  </div>
+  <div class="footer__bottom"><span>© 2026 Japan Trading Co., Ltd. All rights reserved.</span><span>EN / 日本語 / ES</span></div>
+</footer>
+
+<div class="proposal-tag">Design Proposal — Consulting · not the live site</div>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
