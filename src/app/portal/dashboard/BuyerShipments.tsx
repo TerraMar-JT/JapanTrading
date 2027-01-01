@@ -22,7 +22,6 @@ export default function BuyerShipments({ shipments }: { shipments: ShipmentRow[]
   const cards: { key: Filter; n: number; l: string; accent?: boolean }[] = [
     { key: "all", n: shipments.length, l: "All Shipments" },
     { key: "arrived", n: arrived, l: "Completed - Arrived", accent: true },
-    { key: "active", n: before + transit, l: "Active Order" },
     { key: "before_departure", n: before, l: "Before Departure" },
     { key: "in_transit", n: transit, l: "In Transit" },
   ];
