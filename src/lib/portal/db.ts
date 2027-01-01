@@ -115,3 +115,10 @@ export const STATUS_LABELS: Record<ShipmentStatus, string> = {
   in_transit: "In Transit",
   arrived: "Arrived",
 };
+
+// The signed-in buyer's own company name (RLS returns only their client row).
+export async function getMyClientName(): Promise<string | null> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("clients").select("name").limit(1).maybeSingle();
+  return (data?.name as string) ?? null;
+}
