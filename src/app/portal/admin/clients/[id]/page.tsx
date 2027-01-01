@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/portal/auth";
 import { getClient } from "@/lib/portal/db";
 import EditClientForm from "../EditClientForm";
 import ResendInviteButton from "../ResendInviteButton";
+import ResetPasswordButton from "../ResetPasswordButton";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +50,7 @@ export default async function EditClientPage({
 
       <EditClientForm client={client} />
       <ResendInviteButton clientId={client.id} />
+      <ResetPasswordButton clientId={client.id} />
     </main>
   );
 }

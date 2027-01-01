@@ -216,3 +216,89 @@ export async function resendInvite(
     return { error: "Could not send the invitation." };
   }
 }
+
+// Password-reset email (approved copy; states it is an automated notification).
+function resetEmail(firstName: string, loginId: string) {
+  const subject = "Japan Trading Client Portal – Password Reset";
+  const text = [
+    `Dear ${firstName},`,
+    ``,
+    `This is an automated notification from Japan Trading's Client Portal.`,
+    ``,
+    `Your Client Portal password has been reset. For your security, please set a new`,
+    `password the next time you sign in.`,
+    ``,
+    `Your Login ID: ${loginId}`,
+    ``,
+    `To set a new password, please visit https://japantrading.co/, click "Client Portal",`,
+    `then choose "First time? Set your password" and enter your Login ID.`,
+    ``,
+    `Your shipping documents remain available in the Client Portal for preview and download.`,
+    ``,
+    `Best regards,`,
+    `Japan Trading Co., Ltd.`,
+  ].join("\n");
+  const esc = (s: string) =>
+    String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1a1a1a;line-height:1.6">
+<p>Dear ${esc(firstName)},</p>
+<p>This is an automated notification from Japan Trading&rsquo;s Client Portal.</p>
+<p>Your Client Portal password has been reset. For your security, please set a new password the next time you sign in.</p>
+<p><strong>Your Login ID: ${esc(loginId)}</strong></p>
+<p>To set a new password, please visit <a href="https://japantrading.co/">https://japantrading.co/</a>, click &ldquo;Client Portal&rdquo;, then choose &ldquo;First time? Set your password&rdquo; and enter your Login ID.</p>
+<p>Your shipping documents remain available in the Client Portal for preview and download.</p>
+<p>Best regards,<br>Japan Trading Co., Ltd.</p>
+</div>`;
+  return { subject, text, html };
+}
+
+export type ResetState = { ok?: boolean; error?: string; warn?: string } | null;
+
+// Admin resets a buyer's password: invalidate the current password, flip
+// password_set back to false (so the buyer re-sets it via the first-time flow),
+// and email the reset notice.
+export async function resetPassword(
+  clientId: string,
+  _prev: ResetState,
+  _formData: FormData
+): Promise<ResetState> {
+  await requireAdmin();
+  try {
+    const admin = createAdminClient();
+    const { data: prof } = await admin
+      .from("profiles")
+      .select("id,login_id")
+      .eq("client_id", clientId)
+      .eq("role", "buyer")
+      .maybeSingle();
+    if (!prof?.id || !prof.login_id) return { error: "This client has no buyer login." };
+
+    // Invalidate the current password with a fresh random one the buyer won't know.
+    const { error: uErr } = await admin.auth.admin.updateUserById(prof.id, {
+      password: genPassword(),
+    });
+    if (uErr) return { error: "Could not reset the password. Please try again." };
+    await admin.from("profiles").update({ password_set: false }).eq("id", prof.id);
+
+    const { data: client } = await admin
+      .from("clients")
+      .select("name,contact_person")
+      .eq("id", clientId)
+      .maybeSingle();
+    const { data: emails } = await admin.from("client_emails").select("email").eq("client_id", clientId);
+    const to = (emails ?? []).map((e) => e.email as string).filter(Boolean);
+
+    revalidatePath(`/portal/admin/clients/${clientId}`);
+    if (!to.length) {
+      return { ok: true, warn: "Reset done, but no notification email on file to notify the buyer." };
+    }
+    const firstName = client?.contact_person?.trim().split(/\s+/)[0] || client?.name || "Customer";
+    const { subject, text, html } = resetEmail(firstName, prof.login_id as string);
+    const r = await sendEmail(to, subject, text, html);
+    return r.ok
+      ? { ok: true }
+      : { ok: true, warn: "Reset done, but the reset email could not be sent: " + (r.error ?? "") };
+  } catch {
+    return { error: "Could not reset the password." };
+  }
+}
