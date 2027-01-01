@@ -31,16 +31,16 @@ export type ClientRow = {
 
 export async function listClients(): Promise<ClientRow[]> {
   const supabase = await createClient();
-  const { data: clients } = await supabase
-    .from("clients")
-    .select("id,name,country,contact_person")
-    .order("name", { ascending: true });
+  // Run the three independent reads concurrently (one round-trip instead of three).
+  const [clientsRes, emailsRes, profsRes] = await Promise.all([
+    supabase.from("clients").select("id,name,country,contact_person").order("name", { ascending: true }),
+    supabase.from("client_emails").select("client_id,email"),
+    supabase.from("profiles").select("client_id,login_id").eq("role", "buyer"),
+  ]);
+  const clients = clientsRes.data;
   if (!clients?.length) return [];
-  const { data: emails } = await supabase.from("client_emails").select("client_id,email");
-  const { data: profs } = await supabase
-    .from("profiles")
-    .select("client_id,login_id")
-    .eq("role", "buyer");
+  const emails = emailsRes.data;
+  const profs = profsRes.data;
   return clients.map((c) => ({
     id: c.id as string,
     name: c.name as string,
@@ -53,19 +53,15 @@ export async function listClients(): Promise<ClientRow[]> {
 
 export async function getClient(id: string): Promise<ClientRow | null> {
   const supabase = await createClient();
-  const { data: c } = await supabase
-    .from("clients")
-    .select("id,name,country,contact_person")
-    .eq("id", id)
-    .maybeSingle();
+  const [cRes, eRes, pRes] = await Promise.all([
+    supabase.from("clients").select("id,name,country,contact_person").eq("id", id).maybeSingle(),
+    supabase.from("client_emails").select("email").eq("client_id", id),
+    supabase.from("profiles").select("login_id").eq("client_id", id).eq("role", "buyer").maybeSingle(),
+  ]);
+  const c = cRes.data;
   if (!c) return null;
-  const { data: emails } = await supabase.from("client_emails").select("email").eq("client_id", id);
-  const { data: prof } = await supabase
-    .from("profiles")
-    .select("login_id")
-    .eq("client_id", id)
-    .eq("role", "buyer")
-    .maybeSingle();
+  const emails = eRes.data;
+  const prof = pRes.data;
   return {
     id: c.id as string,
     name: c.name as string,
