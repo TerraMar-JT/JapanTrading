@@ -42,13 +42,14 @@ async function maybeNotifyEtaChange(
     const firstName =
       client?.contact_person?.trim().split(/\s+/)[0] || client?.name || "Customer";
 
-    // Build the return URL from the CURRENT host (preview or production) so the
-    // link works in whichever environment the change was saved.
+    // Link to the Japan Trading home page of the CURRENT environment, where the
+    // buyer signs in via the "Client Portal" button. In production this is
+    // https://japantrading.co/ ; on the preview it is the preview home page.
     const h = await headers();
     const host = h.get("host");
     const proto = h.get("x-forwarded-proto") || "https";
     const site = host ? `${proto}://${host}` : process.env.NEXT_PUBLIC_SITE_URL || "https://japantrading.co";
-    const loginUrl = `${site}/portal/dashboard/shipments/${shipmentId}`;
+    const loginUrl = `${site}/`;
 
     const subject = `Shipment Update | PO ${f.po_no ?? ""} – Revised ETA`;
     const text = [
