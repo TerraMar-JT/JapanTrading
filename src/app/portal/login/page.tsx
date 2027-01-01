@@ -30,7 +30,9 @@ export default function PortalLogin() {
         <p className="pt-muted" style={{ marginTop: 12 }}>
           <a href="/portal/forgot">Forgot your password or Login ID?</a>
         </p>
-        <p className="pt-muted">Access is by invitation only. New registration is not available.</p>
+        <p className="pt-muted" style={{ marginTop: 12 }}>
+          Access is by invitation only. New registration is not available.
+        </p>
       </div>
     </main>
   );
