@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/portal/auth";
 import { getDocuments, getShipment } from "@/lib/portal/db";
 import { DOC_DEFS, isOther } from "@/lib/portal/documents";
 import { uploadDocument, setDocStatus, removeDocument } from "./actions";
+import DocUploadForm from "./DocUploadForm";
 
 export const dynamic = "force-dynamic";
 
@@ -76,18 +77,11 @@ export default async function AdminDocuments({ params }: { params: Promise<{ id:
                     )}
                   </td>
                   <td>
-                    <form action={upload} className="pt-fileform">
-                      {isOther(def.key) ? (
-                        <input
-                          name="docname"
-                          placeholder="Document name"
-                          defaultValue={row?.name && row.name !== def.label ? row.name : ""}
-                          className="pt-inp-sm"
-                        />
-                      ) : null}
-                      <input type="file" name="file" />
-                      <button className="pt-btn" type="submit">Save</button>
-                    </form>
+                    <DocUploadForm
+                      action={upload}
+                      other={isOther(def.key)}
+                      currentName={row?.name && row.name !== def.label ? row.name : ""}
+                    />
                   </td>
                   <td>
                     <div className="pt-actions">

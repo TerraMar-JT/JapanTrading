@@ -8,13 +8,26 @@ import type { DocStatus } from "@/lib/portal/db";
 
 const BUCKET = "documents";
 
+export type UploadState = { ok?: boolean; error?: string } | null;
+
 function refresh(shipmentId: string) {
   revalidatePath(`/portal/admin/shipments/${shipmentId}/documents`);
 }
 
+// Ensure the private bucket exists (idempotent; safe if it was already created).
+async function ensureBucket(admin: ReturnType<typeof createAdminClient>) {
+  const { data } = await admin.storage.getBucket(BUCKET);
+  if (!data) await admin.storage.createBucket(BUCKET, { public: false });
+}
+
 // Upload a file (and, for "Other" slots, set its display name). If no file is
-// attached, only the name is updated.
-export async function uploadDocument(shipmentId: string, docKey: string, formData: FormData) {
+// attached, only the name is updated. Returns a state for inline feedback.
+export async function uploadDocument(
+  shipmentId: string,
+  docKey: string,
+  _prev: UploadState,
+  formData: FormData
+): Promise<UploadState> {
   await requireAdmin();
   const admin = createAdminClient();
   const custom = String(formData.get("docname") ?? "").trim();
@@ -22,13 +35,15 @@ export async function uploadDocument(shipmentId: string, docKey: string, formDat
   const file = formData.get("file") as File | null;
 
   if (file && file.size > 0) {
-    const path = `${shipmentId}/${docKey}`;
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    const { error: upErr } = await admin.storage
-      .from(BUCKET)
-      .upload(path, bytes, { upsert: true, contentType: file.type || "application/octet-stream" });
-    if (!upErr) {
-      await admin.from("documents").upsert(
+    try {
+      await ensureBucket(admin);
+      const path = `${shipmentId}/${docKey}`;
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const { error: upErr } = await admin.storage
+        .from(BUCKET)
+        .upload(path, bytes, { upsert: true, contentType: file.type || "application/octet-stream" });
+      if (upErr) return { error: "Upload failed: " + upErr.message };
+      const { error: dbErr } = await admin.from("documents").upsert(
         {
           shipment_id: shipmentId,
           doc_key: docKey,
@@ -40,8 +55,11 @@ export async function uploadDocument(shipmentId: string, docKey: string, formDat
         },
         { onConflict: "shipment_id,doc_key" }
       );
+      if (dbErr) return { error: "File stored, but saving the record failed: " + dbErr.message };
+    } catch (e) {
+      return { error: "Upload error: " + (e instanceof Error ? e.message : String(e)) };
     }
-  } else {
+  } else if (isOther(docKey)) {
     // Name-only update / create a placeholder row.
     const { data: existing } = await admin
       .from("documents")
@@ -54,8 +72,11 @@ export async function uploadDocument(shipmentId: string, docKey: string, formDat
     } else {
       await admin.from("documents").insert({ shipment_id: shipmentId, doc_key: docKey, name, status: "pending" });
     }
+  } else {
+    return { error: "Choose a file to upload." };
   }
   refresh(shipmentId);
+  return { ok: true };
 }
 
 export async function setDocStatus(shipmentId: string, docKey: string, status: DocStatus) {
