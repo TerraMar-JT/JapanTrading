@@ -61,6 +61,19 @@
 .pt-stat .l{font:600 11px system-ui;letter-spacing:.6px;color:#607689;margin-top:10px;text-transform:uppercase}
 .pt-stat.accent{border-color:#bfe0cb}
 .pt-stat.accent .n{color:#1f7a4d}
+.pt-statbtn{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;transition:border-color .15s,background .15s}
+.pt-statbtn:hover{border-color:#82a6bf;background:#fbfdfe}
+.pt-stat.on{border-color:#123851;box-shadow:inset 0 0 0 1px #123851}
+.pt-stat.accent.on{border-color:#1f7a4d;box-shadow:inset 0 0 0 1px #1f7a4d}
+/* Buyer shipments table → cards on phones. */
+@media(max-width:740px){
+.pt-dash thead{display:none}
+.pt-dash,.pt-dash tbody,.pt-dash tr,.pt-dash td{display:block}
+.pt-dash tr{border:1px solid #dae3e8;margin-bottom:10px;padding:4px 12px}
+.pt-dash td{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f4f6}
+.pt-dash td:last-child{border-bottom:none}
+.pt-dash td::before{content:attr(data-label);font:600 11px system-ui;letter-spacing:.4px;color:#607689;text-transform:uppercase}
+}
 .pt-badge.doc-available{color:#1f7a4d;border-color:#bfe0cb;background:#f2f9f4}
 .pt-badge.doc-pending{color:#8a6d1f;border-color:#e4d6a9;background:#fbf7ea}
 .pt-badge.doc-na{color:#607689;border-color:#d4dfe5;background:#f3f6f8}
