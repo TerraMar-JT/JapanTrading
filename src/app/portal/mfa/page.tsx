@@ -3,6 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
+// Full-width digits (０-９) → half-width, digits only (Japanese IME friendly).
+function toHalfWidthDigits(s: string): string {
+  return s
+    .replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xfee0))
+    .replace(/[^0-9]/g, "");
+}
+
 export default function MfaChallenge() {
   const clientRef = useRef<ReturnType<typeof createClient> | null>(null);
   const [factorId, setFactorId] = useState<string | null>(null);
@@ -56,14 +63,15 @@ export default function MfaChallenge() {
         </p>
         <form onSubmit={submit} className="pt-form">
           <input
+            type="text"
             inputMode="numeric"
-            pattern="[0-9]*"
+            autoComplete="one-time-code"
             maxLength={6}
             autoFocus
             placeholder="123456"
             value={code}
             disabled={!ready}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+            onChange={(e) => setCode(toHalfWidthDigits(e.target.value))}
           />
           <button className="pt-btn primary" type="submit" disabled={busy || code.length < 6}>
             {busy ? "Verifying…" : "Verify →"}
