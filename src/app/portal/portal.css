@@ -76,10 +76,12 @@
 @keyframes pt-pulse{0%,100%{opacity:1}50%{opacity:.5}}
 .pt-rowlink:hover{background:#f7fafb}
 .pt-ship-item{border:1px solid #dae3e8;background:#fff;margin-bottom:10px}
-.pt-ship-item>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+/* NOTE: do NOT put display:flex on <summary> — Safari then stops toggling. */
+.pt-ship-item>summary{list-style:none;cursor:pointer;padding:14px 16px}
 .pt-ship-item>summary::-webkit-details-marker{display:none}
 .pt-ship-item[open]>summary{border-bottom:1px solid #eef3f5;background:#fbfdfe}
 .pt-ship-item>summary:hover{background:#f7fafb}
+.pt-ship-sum-inner{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .pt-ship-sub{display:block;color:#607689;font-size:12px;margin-top:3px}
 .pt-ship-sum-r{display:flex;align-items:center;gap:12px;white-space:nowrap}
 .pt-docs-count{font:600 11px system-ui;letter-spacing:.4px;color:#607689}

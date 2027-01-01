@@ -43,21 +43,23 @@ export default async function AdminShipments() {
             return (
               <details key={s.id} className="pt-ship-item">
                 <summary className="pt-ship-sum">
-                  <span className="pt-ship-sum-main">
-                    <b>{s.client_name}</b>
-                    <span className="pt-muted"> · {s.po_no ?? "—"} / {s.jt_no}</span>
-                    <span className="pt-ship-sub">
-                      {s.product ?? "—"} · {s.origin ?? "—"} → {s.destination ?? "—"} · ETA{" "}
-                      {s.eta ?? "—"}
+                  <div className="pt-ship-sum-inner">
+                    <span className="pt-ship-sum-main">
+                      <b>{s.client_name}</b>
+                      <span className="pt-muted"> · {s.po_no ?? "—"} / {s.jt_no}</span>
+                      <span className="pt-ship-sub">
+                        {s.product ?? "—"} · {s.origin ?? "—"} → {s.destination ?? "—"} · ETA{" "}
+                        {s.eta ?? "—"}
+                      </span>
                     </span>
-                  </span>
-                  <span className="pt-ship-sum-r">
-                    <span className={`pt-badge ${s.status}`}>{STATUS_LABELS[s.status]}</span>
-                    <span className="pt-docs-count">
-                      {available}/{DOC_DEFS.length} docs
+                    <span className="pt-ship-sum-r">
+                      <span className={`pt-badge ${s.status}`}>{STATUS_LABELS[s.status]}</span>
+                      <span className="pt-docs-count">
+                        {available}/{DOC_DEFS.length} docs
+                      </span>
+                      <span className="pt-chev" aria-hidden="true">▸</span>
                     </span>
-                    <span className="pt-chev" aria-hidden="true">▸</span>
-                  </span>
+                  </div>
                 </summary>
                 <div className="pt-ship-panel">
                   <table className="pt-table">
