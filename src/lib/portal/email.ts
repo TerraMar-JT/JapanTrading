@@ -4,7 +4,8 @@ import "server-only";
 export async function sendEmail(
   to: string[],
   subject: string,
-  text: string
+  text: string,
+  html?: string
 ): Promise<{ ok: boolean; error?: string }> {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.PORTAL_FROM_EMAIL;
@@ -14,7 +15,7 @@ export async function sendEmail(
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to, subject, text }),
+      body: JSON.stringify({ from, to, subject, text, ...(html ? { html } : {}) }),
     });
     if (!res.ok) return { ok: false, error: `Resend ${res.status}: ${await res.text()}` };
     return { ok: true };

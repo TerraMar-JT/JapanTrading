@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { requireAdmin } from "@/lib/portal/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendEmail } from "@/lib/portal/email";
@@ -41,12 +42,19 @@ async function maybeNotifyEtaChange(
     const firstName =
       client?.contact_person?.trim().split(/\s+/)[0] || client?.name || "Customer";
 
-    const site = process.env.NEXT_PUBLIC_SITE_URL || "https://japantrading.co";
+    // Build the return URL from the CURRENT host (preview or production) so the
+    // link works in whichever environment the change was saved.
+    const h = await headers();
+    const host = h.get("host");
+    const proto = h.get("x-forwarded-proto") || "https";
+    const site = host ? `${proto}://${host}` : process.env.NEXT_PUBLIC_SITE_URL || "https://japantrading.co";
     const loginUrl = `${site}/portal/dashboard/shipments/${shipmentId}`;
 
     const subject = `Shipment Update | PO ${f.po_no ?? ""} – Revised ETA`;
     const text = [
       `Dear ${firstName},`,
+      ``,
+      `This is an automated notification from Japan Trading's Client Portal.`,
       ``,
       `Please be advised that the estimated arrival date of your shipment has been revised.`,
       ``,
@@ -63,7 +71,22 @@ async function maybeNotifyEtaChange(
       `Japan Trading Co., Ltd.`,
     ].join("\n");
 
-    const r = await sendEmail(to, subject, text);
+    const esc = (s: string) =>
+      String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1a1a1a;line-height:1.6">
+<p>Dear ${esc(firstName)},</p>
+<p><em>This is an automated notification from Japan Trading&rsquo;s Client Portal.</em></p>
+<p>Please be advised that the estimated arrival date of your shipment has been revised.</p>
+<p>Product: ${esc(f.product ?? "—")}<br>
+Previous ETA: ${esc(oldEta)}<br>
+Revised ETA: ${esc(newEta)}<br>
+Destination: ${esc(f.destination ?? "—")}</p>
+<p>Please visit your Client Portal to review the shipping documents and the updated ETA.</p>
+<p><a href="${loginUrl}">${loginUrl}</a></p>
+<p>Best regards,<br>Japan Trading Co., Ltd.</p>
+</div>`;
+
+    const r = await sendEmail(to, subject, text, html);
     if (r.ok) {
       await admin.from("shipments").update({ last_notified_eta: newEta }).eq("id", shipmentId);
     }
@@ -128,7 +151,10 @@ export async function updateShipment(
       .maybeSingle();
     const { error } = await admin.from("shipments").update(f).eq("id", id);
     if (error) return { error: error.message };
-    await maybeNotifyEtaChange(admin, id, existing?.eta ?? null, existing?.last_notified_eta ?? null, f);
+    // Only notify when the admin confirmed "Yes" in the ETA-change dialog.
+    if (String(formData.get("notify") || "") === "yes") {
+      await maybeNotifyEtaChange(admin, id, existing?.eta ?? null, existing?.last_notified_eta ?? null, f);
+    }
   } catch {
     return { error: "Could not update the shipment." };
   }

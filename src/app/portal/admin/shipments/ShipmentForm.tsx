@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useRef } from "react";
 import type { ClientOption, Dropdowns, ShipmentRow } from "@/lib/portal/db";
 import type { ShipmentFormState } from "./actions";
 
@@ -56,8 +56,26 @@ export default function ShipmentForm({
   submitLabel: string;
 }) {
   const [state, formAction, pending] = useActionState(action, null);
+  const notifyRef = useRef<HTMLInputElement>(null);
+
+  // When a previously-set ETA is changed, ask the admin whether to email the buyer.
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    const newEta = (e.currentTarget.elements.namedItem("eta") as HTMLInputElement)?.value || "";
+    const oldEta = initial?.eta || "";
+    let notify = "no";
+    if (oldEta && newEta && newEta !== oldEta) {
+      notify = window.confirm(
+        "The ETA has changed.\n\nSend an automatic ETA-update email to this buyer’s notification addresses?\n\nOK = Yes, send   /   Cancel = No, don’t send"
+      )
+        ? "yes"
+        : "no";
+    }
+    if (notifyRef.current) notifyRef.current.value = notify;
+  }
+
   return (
-    <form action={formAction} className="pt-card pt-form">
+    <form action={formAction} onSubmit={handleSubmit} className="pt-card pt-form">
+      <input type="hidden" name="notify" ref={notifyRef} defaultValue="no" />
       <div className="row2">
         <label>
           Client
