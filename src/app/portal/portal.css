@@ -93,19 +93,23 @@
    Ship centre is placed at `left`; --dock keeps bow/stern 2% from the edges. */
 .pt-sea{position:relative;height:180px;margin-bottom:18px;overflow:hidden;border:1px solid #dae3e8;background:#23405b url("/client-portal/andes-asia.webp") center/cover no-repeat}
 .pt-ship-img{--ship-width:min(20.5%,204px);--dock:calc(var(--ship-width)/2 + 2%);--end:var(--dock);position:absolute;bottom:12%;width:var(--ship-width);height:auto;transform:translateX(-50%);left:var(--dock);filter:drop-shadow(0 7px 12px rgba(6,20,32,.35))}
-.pt-ship-transit{--end:50%;left:var(--end);animation:pt-sail 1.65s ease-out forwards}
-.pt-ship-arrived{--end:calc(100% - var(--dock));left:var(--end);animation:pt-sail 2.3s ease-out forwards}
+/* Speed: origin→destination (Arrived) = 3s; mid-voyage (centre) = 1.5s. */
+.pt-ship-transit{--end:50%;left:var(--end);animation:pt-sail 1.5s ease-out forwards}
+.pt-ship-arrived{--end:calc(100% - var(--dock));left:var(--end);animation:pt-sail 3s ease-out forwards}
 @keyframes pt-sail{from{left:var(--dock)}to{left:var(--end)}}
-.pt-port{position:absolute;bottom:12px;z-index:2;max-width:40%}
-.pt-port-l{left:14px}
-.pt-port-r{right:14px;text-align:right}
-.pt-port i{display:block;font:600 9px system-ui;letter-spacing:.8px;color:#e4edf2;text-transform:uppercase;font-style:normal;text-shadow:0 1px 2px rgba(0,0,0,.55)}
-.pt-port b{display:block;font:600 13px system-ui;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.pt-seapop{position:absolute;top:14px;z-index:3;background:rgba(13,44,64,.9);color:#fff;font:600 12px system-ui;letter-spacing:.5px;padding:6px 12px;white-space:nowrap;opacity:0;animation:pt-pop .5s ease forwards}
-.pt-pop-left{left:14px;animation-delay:.2s}
-.pt-pop-center{left:50%;transform:translateX(-50%);animation-delay:1.65s}
-.pt-pop-right{right:14px;animation-delay:2.3s}
+/* Port names sit at the TOP corners (clear of the ship and the status popup),
+   in a flowing white script. */
+.pt-port{position:absolute;top:10px;z-index:2;max-width:44%}
+.pt-port-l{left:18px}
+.pt-port-r{right:18px;text-align:right}
+.pt-port i{display:block;font:600 9px system-ui;letter-spacing:1px;color:#eef4f7;text-transform:uppercase;font-style:normal;text-shadow:0 1px 3px rgba(0,0,0,.6);margin-bottom:1px}
+.pt-port b{display:block;font:400 27px "Snell Roundhand","Segoe Script","Brush Script MT",cursive;color:#fff;white-space:nowrap;text-shadow:0 2px 7px rgba(0,0,0,.6);line-height:1.05}
+/* Status popup sits mid-height, above the ship and below the port names. */
+.pt-seapop{position:absolute;top:34%;z-index:3;background:rgba(13,44,64,.9);color:#fff;font:600 12px system-ui;letter-spacing:.5px;padding:6px 12px;white-space:nowrap;opacity:0;animation:pt-pop .5s ease forwards}
+.pt-pop-left{left:18px;animation-delay:.2s}
+.pt-pop-center{left:50%;transform:translateX(-50%);animation-delay:1.5s}
+.pt-pop-right{right:18px;animation-delay:3s}
 @keyframes pt-pop{to{opacity:1}}
-@media(max-width:740px){.pt-sea{height:146px}.pt-ship-img{--ship-width:min(29.5%,121px)}}
+@media(max-width:740px){.pt-sea{height:146px}.pt-ship-img{--ship-width:min(29.5%,121px)}.pt-port b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.pt-ship-img{animation:none}.pt-seapop{animation:none;opacity:1}.pt-skel-title,.pt-skel-row{animation:none}}
 @media(max-width:820px){.pt-cols,.pt-cols3{grid-template-columns:1fr}.pt-form .row2{grid-template-columns:1fr}.pt-stats{grid-template-columns:repeat(2,1fr)}}
