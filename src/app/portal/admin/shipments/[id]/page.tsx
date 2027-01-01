@@ -28,7 +28,12 @@ export default async function EditShipment({
     <main className="pt-main">
       <div className="pt-nav" style={{ marginBottom: 18 }}>
         <h1 className="pt-title">Edit shipment</h1>
-        <Link className="pt-btn" href="/portal/admin/shipments">← Shipments</Link>
+        <div className="pt-actions">
+          <Link className="pt-btn" href="/portal/admin/shipments">← Shipments</Link>
+          <Link className="pt-btn primary" href={`/portal/admin/shipments/${id}/documents`}>
+            Manage documents
+          </Link>
+        </div>
       </div>
       <ShipmentForm
         action={update}

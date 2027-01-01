@@ -61,4 +61,13 @@
 .pt-stat .l{font:600 11px system-ui;letter-spacing:.6px;color:#607689;margin-top:10px;text-transform:uppercase}
 .pt-stat.accent{border-color:#bfe0cb}
 .pt-stat.accent .n{color:#1f7a4d}
+.pt-badge.doc-available{color:#1f7a4d;border-color:#bfe0cb;background:#f2f9f4}
+.pt-badge.doc-pending{color:#8a6d1f;border-color:#e4d6a9;background:#fbf7ea}
+.pt-badge.doc-na{color:#607689;border-color:#d4dfe5;background:#f3f6f8}
+.pt-docs td{vertical-align:middle}
+.pt-fileform{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pt-fileform input[type=file]{font:12px system-ui;max-width:220px}
+.pt-inp-sm{font:13px system-ui;color:#123851;border:1px solid #cddce5;border-radius:0;padding:8px;min-width:150px}
+.pt-inp-sm:focus{outline:none;border-color:#123851}
+.pt-inline{display:inline}
 @media(max-width:820px){.pt-cols,.pt-cols3{grid-template-columns:1fr}.pt-form .row2{grid-template-columns:1fr}.pt-stats{grid-template-columns:repeat(2,1fr)}}

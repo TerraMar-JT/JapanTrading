@@ -122,3 +122,25 @@ export async function getMyClientName(): Promise<string | null> {
   const { data } = await supabase.from("clients").select("name").limit(1).maybeSingle();
   return (data?.name as string) ?? null;
 }
+
+export type DocStatus = "available" | "pending" | "na";
+
+export type DocRow = {
+  doc_key: string;
+  name: string;
+  status: DocStatus;
+  storage_path: string | null;
+  original_filename: string | null;
+  uploaded_at: string | null;
+};
+
+export async function getDocuments(shipmentId: string): Promise<Record<string, DocRow>> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("documents")
+    .select("doc_key,name,status,storage_path,original_filename,uploaded_at")
+    .eq("shipment_id", shipmentId);
+  const map: Record<string, DocRow> = {};
+  for (const d of data ?? []) map[d.doc_key as string] = d as DocRow;
+  return map;
+}

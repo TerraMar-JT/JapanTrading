@@ -1,0 +1,121 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { requireAdmin } from "@/lib/portal/auth";
+import { getDocuments, getShipment } from "@/lib/portal/db";
+import { DOC_DEFS, isOther } from "@/lib/portal/documents";
+import { uploadDocument, setDocStatus, removeDocument } from "./actions";
+
+export const dynamic = "force-dynamic";
+
+const STATUS_LABEL: Record<string, string> = {
+  available: "Available",
+  pending: "Pending",
+  na: "N/A",
+};
+
+export default async function AdminDocuments({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdmin();
+  const { id } = await params;
+  const [shipment, docs] = await Promise.all([getShipment(id), getDocuments(id)]);
+  if (!shipment) notFound();
+
+  return (
+    <main className="pt-main">
+      <div className="pt-nav" style={{ marginBottom: 6 }}>
+        <div>
+          <h1 className="pt-title">Documents</h1>
+          <p className="pt-muted">
+            {shipment.client_name} · {shipment.po_no ?? "—"} / {shipment.jt_no}
+          </p>
+        </div>
+        <Link className="pt-btn" href={`/portal/admin/shipments/${id}`}>← Shipment</Link>
+      </div>
+
+      <div className="pt-card">
+        <table className="pt-table pt-docs">
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Status</th>
+              <th>File</th>
+              <th>Upload / update</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {DOC_DEFS.map((def) => {
+              const row = docs[def.key];
+              const status = row?.status ?? "pending";
+              const upload = uploadDocument.bind(null, id, def.key);
+              const markNa = setDocStatus.bind(null, id, def.key, "na");
+              const markPending = setDocStatus.bind(null, id, def.key, "pending");
+              const remove = removeDocument.bind(null, id, def.key);
+              return (
+                <tr key={def.key}>
+                  <td style={{ minWidth: 150 }}>
+                    {isOther(def.key) ? (
+                      <span className="pt-muted">{row?.name ?? def.label}</span>
+                    ) : (
+                      def.label
+                    )}
+                  </td>
+                  <td>
+                    <span className={`pt-badge doc-${status}`}>{STATUS_LABEL[status]}</span>
+                  </td>
+                  <td>
+                    {row?.original_filename ? (
+                      <>
+                        {row.original_filename}
+                        <br />
+                        <span className="pt-muted">
+                          {row.uploaded_at ? row.uploaded_at.slice(0, 10) : ""}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="pt-muted">—</span>
+                    )}
+                  </td>
+                  <td>
+                    <form action={upload} className="pt-fileform">
+                      {isOther(def.key) ? (
+                        <input
+                          name="docname"
+                          placeholder="Document name"
+                          defaultValue={row?.name && row.name !== def.label ? row.name : ""}
+                          className="pt-inp-sm"
+                        />
+                      ) : null}
+                      <input type="file" name="file" />
+                      <button className="pt-btn" type="submit">Save</button>
+                    </form>
+                  </td>
+                  <td>
+                    <div className="pt-actions">
+                      {status === "na" ? (
+                        <form action={markPending} className="pt-inline">
+                          <button className="pt-btn" type="submit">Un-N/A</button>
+                        </form>
+                      ) : (
+                        <form action={markNa} className="pt-inline">
+                          <button className="pt-btn" type="submit">N/A</button>
+                        </form>
+                      )}
+                      {row?.storage_path ? (
+                        <form action={remove} className="pt-inline">
+                          <button className="pt-btn pt-danger" type="submit">Remove</button>
+                        </form>
+                      ) : null}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p className="pt-muted" style={{ marginTop: 14 }}>
+          “Other” rows need a name before uploading. Buyers see only documents marked Available.
+        </p>
+      </div>
+    </main>
+  );
+}
