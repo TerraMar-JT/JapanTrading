@@ -50,3 +50,68 @@ export async function listClients(): Promise<ClientRow[]> {
     login_id: (profs ?? []).find((p) => p.client_id === c.id)?.login_id ?? null,
   }));
 }
+
+export type ClientOption = { id: string; name: string };
+
+export async function listClientOptions(): Promise<ClientOption[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("clients").select("id,name").order("name", { ascending: true });
+  return (data ?? []).map((c) => ({ id: c.id as string, name: c.name as string }));
+}
+
+export type ShipmentStatus = "before_departure" | "in_transit" | "arrived";
+
+export type ShipmentRow = {
+  id: string;
+  client_id: string;
+  client_name: string;
+  po_no: string | null;
+  jt_no: string;
+  bl_no: string | null;
+  product: string | null;
+  origin: string | null;
+  destination: string | null;
+  eta: string | null;
+  status: ShipmentStatus;
+};
+
+const SHIPMENT_COLS =
+  "id,client_id,po_no,jt_no,bl_no,product,origin,destination,eta,status,clients(name)";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function toShipmentRow(s: any): ShipmentRow {
+  return {
+    id: s.id,
+    client_id: s.client_id,
+    client_name: s.clients?.name ?? "—",
+    po_no: s.po_no ?? null,
+    jt_no: s.jt_no,
+    bl_no: s.bl_no ?? null,
+    product: s.product ?? null,
+    origin: s.origin ?? null,
+    destination: s.destination ?? null,
+    eta: s.eta ?? null,
+    status: (s.status ?? "before_departure") as ShipmentStatus,
+  };
+}
+
+export async function listShipments(): Promise<ShipmentRow[]> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("shipments")
+    .select(SHIPMENT_COLS)
+    .order("eta", { ascending: true, nullsFirst: false });
+  return (data ?? []).map(toShipmentRow);
+}
+
+export async function getShipment(id: string): Promise<ShipmentRow | null> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("shipments").select(SHIPMENT_COLS).eq("id", id).maybeSingle();
+  return data ? toShipmentRow(data) : null;
+}
+
+export const STATUS_LABELS: Record<ShipmentStatus, string> = {
+  before_departure: "Before Departure",
+  in_transit: "In Transit",
+  arrived: "Arrived",
+};
