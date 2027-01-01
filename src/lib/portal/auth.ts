@@ -22,22 +22,27 @@ export function portalConfigured(): boolean {
 // The signed-in user's profile (role + client), or null if not signed in.
 export async function getProfile(): Promise<PortalProfile | null> {
   if (!portalConfigured()) return null;
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
-  const { data } = await supabase
-    .from("profiles")
-    .select("role,client_id,login_id,password_set")
-    .eq("id", user.id)
-    .single();
-  if (!data) return null;
-  return {
-    id: user.id,
-    role: data.role as PortalRole,
-    client_id: data.client_id,
-    login_id: data.login_id,
-    password_set: data.password_set,
-  };
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return null;
+    const { data } = await supabase
+      .from("profiles")
+      .select("role,client_id,login_id,password_set")
+      .eq("id", user.id)
+      .single();
+    if (!data) return null;
+    return {
+      id: user.id,
+      role: data.role as PortalRole,
+      client_id: data.client_id,
+      login_id: data.login_id,
+      password_set: data.password_set,
+    };
+  } catch {
+    // Config/connectivity error — treat as signed-out rather than crashing the page.
+    return null;
+  }
 }

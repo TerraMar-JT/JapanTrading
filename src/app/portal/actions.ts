@@ -18,25 +18,26 @@ export async function signInAction(
   const password = String(formData.get("password") || "");
   if (!loginId || !password) return { error: "Enter your Login ID and password." };
 
-  const admin = createAdminClient();
-  const { data: prof } = await admin
-    .from("profiles")
-    .select("id,role")
-    .eq("login_id", loginId)
-    .maybeSingle();
-
-  let role: string = "buyer";
-  let email: string | undefined;
-  if (prof) {
+  let role = "buyer";
+  try {
+    const admin = createAdminClient();
+    const { data: prof } = await admin
+      .from("profiles")
+      .select("id,role")
+      .eq("login_id", loginId)
+      .maybeSingle();
+    if (!prof) return { error: "Invalid Login ID or password." };
     role = prof.role;
     const { data: u } = await admin.auth.admin.getUserById(prof.id);
-    email = u?.user?.email ?? undefined;
-  }
-  if (!email) return { error: "Invalid Login ID or password." };
+    const email = u?.user?.email ?? undefined;
+    if (!email) return { error: "Invalid Login ID or password." };
 
-  const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: "Invalid Login ID or password." };
+    const supabase = await createClient();
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) return { error: "Invalid Login ID or password." };
+  } catch {
+    return { error: "Sign-in is temporarily unavailable. Please try again shortly." };
+  }
 
   redirect(role === "admin" ? "/portal/admin" : "/portal/dashboard");
 }
