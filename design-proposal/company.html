@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Japan Trading — Company (Design Proposal)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+JP:wght@200;300;400;500&display=swap" rel="stylesheet" />
+<link href="assets/inner.css" rel="stylesheet" />
+</head>
+<body>
+
+<header class="header">
+  <a class="header__brand" href="index.html"><b>Japan Trading<i class="dot"></i></b></a>
+  <nav class="header__nav">
+    <a href="about.html">About</a><a href="business.html">Business</a><a href="terramar.html">TerraMar</a><a href="consulting.html">Consulting</a><a class="active" href="company.html">Company</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="header__lang"><b>EN</b> / 日本語 / ES</div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="phero">
+  <div class="phero__inner fade">
+    <span class="eyebrow phero__label">Corporate Information</span>
+    <h1 class="phero__title">Company</h1>
+    <p class="phero__sub">Japan Trading 株式会社</p>
+  </div>
+  <div class="phero__band fade" style="max-width:640px;aspect-ratio:1994/789"><img src="assets/residential.png" alt="" /></div>
+</section>
+
+<!-- INFO TABLE -->
+<section class="section">
+  <div class="infotable fade">
+    <div class="inforow">
+      <div class="inforow__label">Company Name</div>
+      <div class="inforow__value">Japan Trading 株式会社
+Japan Trading Co., Ltd.</div>
+    </div>
+    <div class="inforow">
+      <div class="inforow__label">Head Office</div>
+      <div class="inforow__value">Oak Hill 2F, 5-17-6 Roppongi, Minato-ku, Tokyo
+(Relocating January 2027)</div>
+    </div>
+    <div class="inforow">
+      <div class="inforow__label">Established</div>
+      <div class="inforow__value">May 2026</div>
+    </div>
+    <div class="inforow">
+      <div class="inforow__label">Business Lines</div>
+      <div class="inforow__value">International trading of agricultural and marine products
+Business matching platform (TerraMar)
+Japan market entry consulting</div>
+    </div>
+    <div class="inforow">
+      <div class="inforow__label">Access</div>
+      <div class="inforow__value" style="padding-top:.2em">
+        <div style="aspect-ratio:16/9;max-width:560px;border:1px solid var(--line);overflow:hidden">
+          <iframe title="Map — Japan Trading office (Oak Hill, Roppongi 5-17-6)" src="https://maps.google.com/maps?q=35.6610096,139.7366858&z=17&output=embed" style="width:100%;height:100%;border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div style="margin-top:1.1rem;max-width:560px;display:flex;flex-direction:column;gap:.5rem">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.5rem;font-size:.92rem">
+            <span>Roppongi Station <span style="color:var(--ink-faint);font-size:.76rem;letter-spacing:.04em">Hibiya Line / Oedo Line</span></span>
+            <span style="color:var(--forest);font-weight:500;white-space:nowrap">6 min walk</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.5rem;font-size:.92rem">
+            <span>Azabu-Juban Station <span style="color:var(--ink-faint);font-size:.76rem;letter-spacing:.04em">Namboku Line / Oedo Line</span></span>
+            <span style="color:var(--forest);font-weight:500;white-space:nowrap">6 min walk</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.5rem;font-size:.92rem">
+            <span>Roppongi-itchome Station <span style="color:var(--ink-faint);font-size:.76rem;letter-spacing:.04em">Namboku Line</span></span>
+            <span style="color:var(--forest);font-weight:500;white-space:nowrap">6 min walk</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <b>Japan Trading<i class="dot"></i></b>
+      <span>株式会社 · Tokyo</span>
+      <p>Connecting the world’s importers with hidden producers and extraordinary products.</p>
+    </div>
+    <div class="footer__cols">
+      <div class="footer__col"><h4>Company</h4><a href="about.html">About</a><a href="company.html">Company Profile</a><a href="contact.html">Contact</a></div>
+      <div class="footer__col"><h4>Business</h4><a href="business.html">Food Trading</a><a href="terramar.html">TerraMar</a><a href="consulting.html">Japan Consulting</a></div>
+      <div class="footer__col"><h4>Office</h4><a href="#">Oak Hill 2F<br>5-17-6 Roppongi<br>Minato-ku, Tokyo</a></div>
+    </div>
+  </div>
+  <div class="footer__bottom"><span>© 2026 Japan Trading Co., Ltd. All rights reserved.</span><span>EN / 日本語 / ES</span></div>
+</footer>
+
+<div class="proposal-tag">Design Proposal — Company · not the live site</div>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

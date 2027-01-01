@@ -1,0 +1,152 @@
+/* ============================================================
+   Japan Trading — Shared inner-page styles (editorial / light)
+   Used by: terramar.html, consulting.html, about.html,
+            company.html, contact.html
+   ============================================================ */
+:root{
+  --paper:#f7f4ee;--paper-2:#fcfaf6;--white:#fff;
+  --ink:#1c1a17;--ink-soft:#6b655c;--ink-faint:#9a948a;
+  --forest:#2e4a3a;--forest-deep:#213a2d;--terra:#b4795a;--hinomaru:#c0392b;
+  --sumi:#2a2723;--sumi-deep:#1f1c19;--gold:#c9a96e;
+  --line:rgba(28,26,23,.14);--line-soft:rgba(28,26,23,.08);--line-on-dark:rgba(255,255,255,.16);
+  --maxw:1180px;--gut:clamp(1.25rem,5vw,4rem);
+  --serif:"Cormorant Garamond","Noto Serif JP",Georgia,serif;
+  --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.75;letter-spacing:.01em;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+
+.eyebrow{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-faint);font-weight:500;display:inline-flex;align-items:center;gap:.9em}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--terra);display:inline-block;opacity:.85}
+.eyebrow--center{justify-content:center}
+.section--sumi .eyebrow,.cta-band--sumi .eyebrow{color:rgba(234,230,221,.7)}
+.wrap{max-width:var(--maxw);margin:0 auto}
+
+/* ---------- HEADER ---------- */
+.header{position:fixed;inset:0 0 auto 0;z-index:100;padding:1rem var(--gut);display:flex;align-items:center;justify-content:space-between;background:rgba(247,244,238,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.header__brand b{font-family:var(--serif);font-weight:400;font-size:1.5rem;letter-spacing:.06em;color:var(--ink);display:inline-flex;align-items:baseline}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--hinomaru);display:inline-block;margin-left:.42em}
+.header__nav{display:flex;gap:2rem}
+.header__nav a{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);transition:color .3s}
+.header__nav a:hover,.header__nav a.active{color:var(--ink)}
+.header__lang{font-size:.68rem;letter-spacing:.1em;color:var(--ink-soft)}
+.header__lang b{color:var(--terra)}
+@media(max-width:900px){.header__nav{display:none}}
+
+/* ---------- PAGE HERO ---------- */
+.phero{padding:9rem var(--gut) 0;background:var(--paper)}
+.phero__inner{max-width:var(--maxw);margin:0 auto}
+.phero__label{margin-bottom:1.4rem}
+.phero__title{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;letter-spacing:.005em}
+.phero__sub{margin-top:1.4rem;color:var(--ink-soft);font-size:1.05rem;max-width:48ch;line-height:1.7}
+.phero__band{max-width:var(--maxw);margin:3.5rem auto 0;aspect-ratio:21/7;overflow:hidden}
+.phero__band img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- SECTIONS ---------- */
+.section{padding:clamp(5rem,9vw,8rem) var(--gut)}
+.section--white{background:var(--paper-2)}
+.section--sumi{background:var(--sumi);color:#eae6dd}
+.sec-head{max-width:720px;margin:0 auto clamp(2.5rem,4vw,3.5rem)}
+.sec-head--center{text-align:center}
+.sec-head--center .eyebrow{justify-content:center}
+.h2{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:.8rem 0 0}
+.lead{color:var(--ink-soft);font-size:1rem;line-height:1.95;max-width:58ch}
+.section--sumi .lead{color:rgba(234,230,221,.78)}
+.lead--center{margin-left:auto;margin-right:auto;text-align:center}
+
+/* ---------- SPLIT ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.split--rev .split__text{order:-1}
+.split__img{overflow:hidden;aspect-ratio:4/3;background:#fff}
+.split__img img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.split__img--contain img{object-fit:contain}
+.split__img--top img{object-position:top}
+.split__img:hover img{transform:scale(1.04)}
+.num{font-family:var(--serif);font-size:1rem;letter-spacing:.2em;color:var(--terra)}
+.badge{display:inline-block;font-family:var(--serif);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--forest);border:1px solid var(--forest);padding:.5em 1.3em;margin-bottom:1.4rem}
+.cta-line{display:inline-flex;align-items:center;gap:.6em;margin-top:1.6rem;font-family:var(--serif);font-size:1.05rem;border-bottom:1px solid currentColor;padding-bottom:.3em;transition:gap .3s}
+.cta-line:hover{gap:1.1em}
+
+/* ---------- FEATURE GRID (TerraMar — Beyond the Catalogue) ---------- */
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);max-width:var(--maxw);margin:0 auto}
+.feature-card{background:var(--paper);padding:clamp(2rem,3.5vw,3rem);transition:background .4s var(--ease)}
+.feature-card:hover{background:var(--white)}
+.feature-card__num{font-family:var(--serif);font-size:1rem;letter-spacing:.2em;color:var(--terra)}
+.feature-card__title{font-family:var(--serif);font-weight:400;font-size:1.5rem;letter-spacing:.01em;margin:.6rem 0 .7rem;color:var(--ink)}
+.feature-card__text{font-size:.9rem;color:var(--ink-soft);line-height:1.85}
+
+/* ---------- SERVICES GRID (Consulting — How We Support You) ---------- */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,2.5vw,2.4rem);max-width:var(--maxw);margin:0 auto}
+.service{padding-top:1.6rem;border-top:1px solid var(--line)}
+.service__num{font-family:var(--serif);font-size:.9rem;letter-spacing:.2em;color:var(--terra)}
+.service__title{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin:.5rem 0 .6rem;color:var(--ink)}
+.service__text{font-size:.88rem;color:var(--ink-soft);line-height:1.8}
+
+/* ---------- WHY GRID (About) ---------- */
+.why3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,3rem);max-width:var(--maxw);margin:0 auto}
+.why3__item{border-top:1px solid var(--line-on-dark);padding-top:1.6rem}
+.why3__n{font-family:var(--serif);font-size:.9rem;letter-spacing:.2em;color:var(--gold)}
+.why3__t{font-family:var(--serif);font-weight:400;font-size:1.35rem;margin:.6rem 0 .7rem;color:#fff}
+.why3__x{font-size:.88rem;color:rgba(234,230,221,.74);line-height:1.85}
+
+/* ---------- INFO TABLE (Company) ---------- */
+.infotable{max-width:820px;margin:0 auto}
+.inforow{display:grid;grid-template-columns:230px 1fr;gap:1.5rem;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.inforow:first-child{border-top:1px solid var(--line)}
+.inforow__label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);padding-top:.25em}
+.inforow__value{font-size:1rem;color:var(--ink);line-height:1.8;white-space:pre-line}
+@media(max-width:700px){.inforow{grid-template-columns:1fr;gap:.4rem}}
+
+/* ---------- CTA BAND ---------- */
+.cta-band{text-align:center;padding:clamp(5rem,9vw,8rem) var(--gut)}
+.cta-band--sumi{background:var(--sumi);color:#eae6dd}
+.cta-band--paper{background:var(--paper-2)}
+.cta-band .h2{margin-top:.8rem}
+.cta-band p{color:var(--ink-soft);max-width:48ch;margin:1.2rem auto 0;line-height:1.9}
+.cta-band--sumi p{color:rgba(234,230,221,.78)}
+.btn{display:inline-block;margin-top:2.2rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--paper);background:var(--forest);padding:1.2em 3.2em;transition:background .4s var(--ease),letter-spacing .4s var(--ease)}
+.btn:hover{background:var(--forest-deep);letter-spacing:.3em}
+.btn--gold{background:var(--gold);color:var(--sumi-deep)}
+.btn--gold:hover{background:#d8ba82}
+
+/* ---------- FORM (Contact) ---------- */
+.form{max-width:720px;margin:0 auto}
+.form__row{display:flex;gap:1.5rem}
+.form__field{flex:1;margin-bottom:1.5rem}
+.form__label{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.5rem}
+.form__req{color:var(--hinomaru)}
+.form__input,.form__select,.form__textarea{width:100%;padding:.85em 1em;font-family:var(--sans);font-size:.92rem;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:0;transition:border-color .3s}
+.form__input:focus,.form__select:focus,.form__textarea:focus{outline:none;border-color:var(--forest)}
+.form__textarea{resize:vertical;min-height:150px}
+.form__field--title{flex:0 0 110px}
+@media(max-width:700px){.form__row{flex-direction:column;gap:0}.form__field--title{flex:unset;width:100%}}
+.contact-info{max-width:720px;margin:2.5rem auto 0;display:flex;gap:3rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:2rem}
+.contact-info h4{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.6rem}
+.contact-info p{font-size:.95rem;color:var(--ink);line-height:1.8}
+
+/* ---------- FOOTER ---------- */
+.footer{background:var(--ink);color:#cfcabf;padding:clamp(4rem,7vw,6rem) var(--gut) 2.4rem}
+.footer__top{display:flex;justify-content:space-between;gap:3rem;flex-wrap:wrap;max-width:var(--maxw);margin:0 auto;padding-bottom:3rem;border-bottom:1px solid var(--line-on-dark)}
+.footer__brand b{font-family:var(--serif);font-weight:400;font-size:1.6rem;letter-spacing:.06em;color:#fff;display:inline-flex;align-items:baseline}
+.footer__brand span{display:block;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);margin-top:.5em}
+.footer__brand p{margin-top:1.2rem;font-size:.86rem;color:#a39e94;max-width:30ch;line-height:1.8}
+.footer__cols{display:flex;gap:4rem;flex-wrap:wrap}
+.footer__col h4{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:1rem;font-weight:500}
+.footer__col a{display:block;font-size:.86rem;color:#cfcabf;padding:.28em 0;transition:color .3s}
+.footer__col a:hover{color:#fff}
+.footer__bottom{max-width:var(--maxw);margin:2.2rem auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.7rem;letter-spacing:.08em;color:var(--ink-faint)}
+
+/* ---------- UTIL ---------- */
+.fade{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.fade.in{opacity:1;transform:none}
+.proposal-tag{position:fixed;left:50%;bottom:1.1rem;transform:translateX(-50%);z-index:60;background:rgba(28,26,23,.86);color:#f7f4ee;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:.55em 1.2em;border-radius:999px;backdrop-filter:blur(6px);pointer-events:none}
+
+@media(max-width:900px){
+  .split,.feature-grid,.services-grid,.why3{grid-template-columns:1fr}
+  .split--rev .split__text{order:0}
+  .feature-grid{gap:1px}
+}

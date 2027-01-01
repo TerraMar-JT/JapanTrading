@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Japan Trading — About (Design Proposal)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+JP:wght@200;300;400;500&display=swap" rel="stylesheet" />
+<link href="assets/inner.css" rel="stylesheet" />
+</head>
+<body>
+
+<header class="header">
+  <a class="header__brand" href="index.html"><b>Japan Trading<i class="dot"></i></b></a>
+  <nav class="header__nav">
+    <a class="active" href="about.html">About</a><a href="business.html">Business</a><a href="terramar.html">TerraMar</a><a href="consulting.html">Consulting</a><a href="company.html">Company</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="header__lang"><b>EN</b> / 日本語 / ES</div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="phero">
+  <div class="phero__inner fade">
+    <span class="eyebrow phero__label">About Us</span>
+    <h1 class="phero__title">Bridging Japan and Latin America</h1>
+    <p class="phero__sub">We connect the world’s importers with hidden producers and extraordinary products.</p>
+  </div>
+  <div class="phero__band fade"><img src="assets/about-band.jpeg" alt="" /></div>
+</section>
+
+<!-- STORY -->
+<section class="section">
+  <div class="wrap split fade">
+    <div class="split__img"><img src="../public/hero-shoji.jpg" alt="Japanese shoji doors opening to an agricultural landscape" /></div>
+    <div class="split__text">
+      <span class="eyebrow">Our Story</span>
+      <h2 class="h2" style="margin-bottom:1.2rem">A Company Built on Two Worlds</h2>
+      <p class="lead">Japan Trading was founded with a singular conviction: that exceptional producers in Latin America deserve a direct path to the world’s most discerning markets. Our founder — with deep roots in both Japan and Latin America — recognised that cultural understanding, not just logistics, is the foundation of meaningful trade.</p>
+      <p class="lead" style="margin-top:1.2rem">From our base in Tokyo’s Roppongi, we operate at the intersection of Japanese refinement and Latin American abundance — building relationships that honour both traditions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="section section--white">
+  <div class="sec-head sec-head--center fade">
+    <span class="eyebrow">Philosophy</span>
+    <h2 class="h2">Behind Every Product, a Story Worth Telling</h2>
+  </div>
+  <p class="lead lead--center fade">We believe in trade that creates value for all parties. By introducing the provenance, philosophy, and craft of each producer, we transform transactions into lasting partnerships. Our work is grounded in trust, transparency, and a deep respect for the people who cultivate the land and sea.</p>
+</section>
+
+<!-- WHY -->
+<section class="section section--sumi">
+  <div class="sec-head sec-head--center fade">
+    <span class="eyebrow">Our Difference</span>
+    <h2 class="h2" style="color:#fff">Why Japan Trading</h2>
+  </div>
+  <div class="why3 fade">
+    <div class="why3__item"><span class="why3__n">01</span><h3 class="why3__t">Bicultural Fluency</h3><p class="why3__x">Native understanding of both Japanese and Latin American business cultures, languages, and expectations.</p></div>
+    <div class="why3__item"><span class="why3__n">02</span><h3 class="why3__t">Curated Sourcing</h3><p class="why3__x">We do not aggregate — we curate. Every producer and product on our platform meets our standards for quality and authenticity.</p></div>
+    <div class="why3__item"><span class="why3__n">03</span><h3 class="why3__t">Integrated Services</h3><p class="why3__x">From first introduction to market establishment, we offer a seamless continuum of trade, matching, and consulting services.</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <b>Japan Trading<i class="dot"></i></b>
+      <span>株式会社 · Tokyo</span>
+      <p>Connecting the world’s importers with hidden producers and extraordinary products.</p>
+    </div>
+    <div class="footer__cols">
+      <div class="footer__col"><h4>Company</h4><a href="about.html">About</a><a href="company.html">Company Profile</a><a href="contact.html">Contact</a></div>
+      <div class="footer__col"><h4>Business</h4><a href="business.html">Food Trading</a><a href="terramar.html">TerraMar</a><a href="consulting.html">Japan Consulting</a></div>
+      <div class="footer__col"><h4>Office</h4><a href="#">Oak Hill 2F<br>5-17-6 Roppongi<br>Minato-ku, Tokyo</a></div>
+    </div>
+  </div>
+  <div class="footer__bottom"><span>© 2026 Japan Trading Co., Ltd. All rights reserved.</span><span>EN / 日本語 / ES</span></div>
+</footer>
+
+<div class="proposal-tag">Design Proposal — About · not the live site</div>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

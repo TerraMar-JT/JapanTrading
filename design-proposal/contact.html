@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Japan Trading — Contact (Design Proposal)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+JP:wght@200;300;400;500&display=swap" rel="stylesheet" />
+<link href="assets/inner.css" rel="stylesheet" />
+</head>
+<body>
+
+<header class="header">
+  <a class="header__brand" href="index.html"><b>Japan Trading<i class="dot"></i></b></a>
+  <nav class="header__nav">
+    <a href="about.html">About</a><a href="business.html">Business</a><a href="terramar.html">TerraMar</a><a href="consulting.html">Consulting</a><a href="company.html">Company</a><a class="active" href="contact.html">Contact</a>
+  </nav>
+  <div class="header__lang"><b>EN</b> / 日本語 / ES</div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="phero">
+  <div class="phero__inner fade">
+    <span class="eyebrow phero__label">Get in Touch</span>
+    <h1 class="phero__title">Contact</h1>
+    <p class="phero__sub">We welcome the opportunity to connect.</p>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="section">
+  <p class="lead lead--center fade" style="margin-bottom:clamp(2.5rem,4vw,3.5rem)">Whether you are a producer seeking access to new markets, a buyer looking for exceptional Latin American products, or a company exploring entry into the Japanese market — we would be glad to hear from you.</p>
+
+  <form class="form fade" onsubmit="return false">
+    <div class="form__row">
+      <div class="form__field form__field--title">
+        <label class="form__label">Title</label>
+        <select class="form__select"><option>--</option><option>Mr.</option><option>Ms.</option><option>Mrs.</option><option>Dr.</option></select>
+      </div>
+      <div class="form__field">
+        <label class="form__label">Name <span class="form__req">*</span></label>
+        <input class="form__input" type="text" />
+      </div>
+    </div>
+    <div class="form__row">
+      <div class="form__field">
+        <label class="form__label">Email <span class="form__req">*</span></label>
+        <input class="form__input" type="email" />
+      </div>
+      <div class="form__field">
+        <label class="form__label">Country</label>
+        <input class="form__input" type="text" />
+      </div>
+    </div>
+    <div class="form__field">
+      <label class="form__label">Company</label>
+      <input class="form__input" type="text" />
+    </div>
+    <div class="form__field">
+      <label class="form__label">Subject</label>
+      <input class="form__input" type="text" />
+    </div>
+    <div class="form__field">
+      <label class="form__label">Message <span class="form__req">*</span></label>
+      <textarea class="form__textarea"></textarea>
+    </div>
+    <button class="btn" type="submit">Send Message</button>
+  </form>
+
+  <div class="contact-info fade">
+    <div>
+      <h4>Office</h4>
+      <p>Oak Hill 2F, 5-17-6 Roppongi,<br>Minato-ku, Tokyo</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <b>Japan Trading<i class="dot"></i></b>
+      <span>株式会社 · Tokyo</span>
+      <p>Connecting the world’s importers with hidden producers and extraordinary products.</p>
+    </div>
+    <div class="footer__cols">
+      <div class="footer__col"><h4>Company</h4><a href="about.html">About</a><a href="company.html">Company Profile</a><a href="contact.html">Contact</a></div>
+      <div class="footer__col"><h4>Business</h4><a href="business.html">Food Trading</a><a href="terramar.html">TerraMar</a><a href="consulting.html">Japan Consulting</a></div>
+      <div class="footer__col"><h4>Office</h4><a href="#">Oak Hill 2F<br>5-17-6 Roppongi<br>Minato-ku, Tokyo</a></div>
+    </div>
+  </div>
+  <div class="footer__bottom"><span>© 2026 Japan Trading Co., Ltd. All rights reserved.</span><span>EN / 日本語 / ES</span></div>
+</footer>
+
+<div class="proposal-tag">Design Proposal — Contact · not the live site</div>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

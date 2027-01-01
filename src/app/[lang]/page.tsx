@@ -96,9 +96,23 @@ export default function Home({
       {/* ===== WHAT WE DO ===== */}
       <section className="biz-section" id="business">
         <div className="wrap">
-          <div className="biz-head">
-            <span className="eyebrow">{h.business.label}</span>
-            <h2>{h.business.title}</h2>
+          <div className="biz-top">
+            <div className="biz-head">
+              <span className="eyebrow">{h.business.label}</span>
+              <h2>{h.business.title}</h2>
+            </div>
+            <a className="portal-btn" href="/portal" aria-label="Client Portal login">
+              <span className="portal-btn__left">
+                <svg className="portal-btn__key" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="7.5" cy="7.5" r="4" />
+                  <line x1="10.3" y1="10.3" x2="20" y2="20" />
+                  <line x1="17.2" y1="17.2" x2="19.6" y2="14.8" />
+                  <line x1="14.6" y1="14.6" x2="16.6" y2="12.6" />
+                </svg>
+                <span className="portal-btn__title">Client Portal</span>
+              </span>
+              <span className="portal-btn__login">LOGIN <span className="arrow">→</span></span>
+            </a>
           </div>
           <div className="bizp">
             {h.business.cards.map((card, i) => (
