@@ -30,6 +30,7 @@ export default async function ClientsPage() {
                   <th>Login ID</th>
                   <th>Country</th>
                   <th>Notifications</th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody>
@@ -49,6 +50,9 @@ export default async function ClientsPage() {
                     </td>
                     <td>{c.country ?? "—"}</td>
                     <td className="pt-muted">{c.emails.join(", ") || "—"}</td>
+                    <td>
+                      <Link className="pt-btn" href={`/portal/admin/clients/${c.id}`}>Edit</Link>
+                    </td>
                   </tr>
                 ))}
               </tbody>

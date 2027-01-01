@@ -51,6 +51,31 @@ export async function listClients(): Promise<ClientRow[]> {
   }));
 }
 
+export async function getClient(id: string): Promise<ClientRow | null> {
+  const supabase = await createClient();
+  const { data: c } = await supabase
+    .from("clients")
+    .select("id,name,country,contact_person")
+    .eq("id", id)
+    .maybeSingle();
+  if (!c) return null;
+  const { data: emails } = await supabase.from("client_emails").select("email").eq("client_id", id);
+  const { data: prof } = await supabase
+    .from("profiles")
+    .select("login_id")
+    .eq("client_id", id)
+    .eq("role", "buyer")
+    .maybeSingle();
+  return {
+    id: c.id as string,
+    name: c.name as string,
+    country: (c.country as string) ?? null,
+    contact_person: (c.contact_person as string) ?? null,
+    login_id: (prof?.login_id as string) ?? null,
+    emails: (emails ?? []).map((e) => e.email as string),
+  };
+}
+
 export type ClientOption = { id: string; name: string };
 
 export async function listClientOptions(): Promise<ClientOption[]> {

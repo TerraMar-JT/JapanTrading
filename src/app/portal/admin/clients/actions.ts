@@ -26,6 +26,42 @@ function genPassword(): string {
   return s;
 }
 
+export type UpdateClientState = { ok?: boolean; error?: string } | null;
+
+export async function updateClient(
+  id: string,
+  _prev: UpdateClientState,
+  formData: FormData
+): Promise<UpdateClientState> {
+  await requireAdmin();
+  const name = String(formData.get("name") || "").trim();
+  if (!name) return { error: "Company name is required." };
+  const country = String(formData.get("country") || "").trim() || null;
+  const contact = String(formData.get("contact") || "").trim() || null;
+  const emails = String(formData.get("emails") || "")
+    .split(/[\n,]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  try {
+    const admin = createAdminClient();
+    const { error } = await admin
+      .from("clients")
+      .update({ name, country, contact_person: contact })
+      .eq("id", id);
+    if (error) return { error: error.message };
+    // Replace the notification email list.
+    await admin.from("client_emails").delete().eq("client_id", id);
+    if (emails.length) {
+      await admin.from("client_emails").insert(emails.map((email) => ({ client_id: id, email })));
+    }
+    revalidatePath("/portal/admin/clients");
+    revalidatePath(`/portal/admin/clients/${id}`);
+    return { ok: true };
+  } catch {
+    return { error: "Could not update the client." };
+  }
+}
+
 export async function createClientAction(
   _prev: CreateClientState,
   formData: FormData
