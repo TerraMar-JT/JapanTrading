@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -21,7 +22,8 @@ export function portalConfigured(): boolean {
 }
 
 // The signed-in user's profile (role + client), or null if not signed in.
-export async function getProfile(): Promise<PortalProfile | null> {
+// cache() dedupes repeated calls within a single request/render.
+export const getProfile = cache(async function getProfile(): Promise<PortalProfile | null> {
   if (!portalConfigured()) return null;
   try {
     const supabase = await createClient();
@@ -46,7 +48,7 @@ export async function getProfile(): Promise<PortalProfile | null> {
     // Config/connectivity error — treat as signed-out rather than crashing the page.
     return null;
   }
-}
+});
 
 // Guards for server components / actions. Redirect rather than throw.
 export async function requireAdmin(): Promise<PortalProfile> {

@@ -21,7 +21,8 @@ export default async function AdminDocuments({ params }: { params: Promise<{ id:
   const [shipment, docs] = await Promise.all([getShipment(id), getDocuments(id)]);
   if (!shipment) notFound();
 
-  // Short-lived signed links so the admin can open/download what was uploaded.
+  // One short-lived signed link per uploaded file; the download link is derived
+  // by appending &download (avoids a second round-trip per document).
   const admin = createAdminClient();
   const viewUrl: Record<string, string> = {};
   const downloadUrl: Record<string, string> = {};
@@ -29,14 +30,12 @@ export default async function AdminDocuments({ params }: { params: Promise<{ id:
     DOC_DEFS.map(async (def) => {
       const row = docs[def.key];
       if (!row?.storage_path) return;
-      const [v, d] = await Promise.all([
-        admin.storage.from("documents").createSignedUrl(row.storage_path, 3600),
-        admin.storage
-          .from("documents")
-          .createSignedUrl(row.storage_path, 3600, { download: row.original_filename ?? true }),
-      ]);
-      if (v.data?.signedUrl) viewUrl[def.key] = v.data.signedUrl;
-      if (d.data?.signedUrl) downloadUrl[def.key] = d.data.signedUrl;
+      const { data } = await admin.storage.from("documents").createSignedUrl(row.storage_path, 3600);
+      if (data?.signedUrl) {
+        viewUrl[def.key] = data.signedUrl;
+        downloadUrl[def.key] =
+          data.signedUrl + "&download=" + encodeURIComponent(row.original_filename ?? "document");
+      }
     })
   );
 
@@ -118,20 +117,20 @@ export default async function AdminDocuments({ params }: { params: Promise<{ id:
                   </td>
                   <td>
                     <div className="pt-actions">
-                      {status === "na" ? (
-                        <form action={markPending} className="pt-inline">
-                          <button className="pt-btn" type="submit">Un-N/A</button>
-                        </form>
-                      ) : (
-                        <form action={markNa} className="pt-inline">
-                          <button className="pt-btn" type="submit">N/A</button>
-                        </form>
-                      )}
                       {row?.storage_path ? (
+                        // A file is attached → it is Available; N/A does not apply.
                         <form action={remove} className="pt-inline">
                           <button className="pt-btn pt-danger" type="submit">Remove</button>
                         </form>
-                      ) : null}
+                      ) : status === "na" ? (
+                        <form action={markPending} className="pt-inline">
+                          <button className="pt-btn" type="submit">Clear N/A</button>
+                        </form>
+                      ) : (
+                        <form action={markNa} className="pt-inline">
+                          <button className="pt-btn" type="submit">Mark N/A</button>
+                        </form>
+                      )}
                     </div>
                   </td>
                 </tr>
