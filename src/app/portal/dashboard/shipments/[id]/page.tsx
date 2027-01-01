@@ -12,9 +12,8 @@ export default async function BuyerShipment({ params }: { params: Promise<{ id: 
   const { id } = await params;
   // getShipment uses the buyer's RLS-scoped session: returns the row only if it
   // belongs to the buyer's company. Null → not theirs (or missing).
-  const shipment = await getShipment(id);
+  const [shipment, docs] = await Promise.all([getShipment(id), getDocuments(id)]);
   if (!shipment) notFound();
-  const docs = await getDocuments(id);
 
   // Buyers see Available (with links) and Pending (awaiting). N/A rows are hidden.
   const rows = DOC_DEFS.map((def) => ({ def, row: docs[def.key] })).filter(

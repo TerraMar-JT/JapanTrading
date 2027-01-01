@@ -3,6 +3,14 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
+// Convert full-width digits (０-９, common with the Japanese IME) to half-width,
+// then keep digits only — so the code field accepts input in any input mode.
+function toHalfWidthDigits(s: string): string {
+  return s
+    .replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xfee0))
+    .replace(/[^0-9]/g, "");
+}
+
 export default function MfaSetup() {
   const [supabase] = useState(() => createClient());
   const [loading, setLoading] = useState(true);
@@ -105,12 +113,13 @@ export default function MfaSetup() {
           </p>
           <div className="pt-form" style={{ marginTop: 10 }}>
             <input
+              type="text"
               inputMode="numeric"
-              pattern="[0-9]*"
+              autoComplete="one-time-code"
               maxLength={6}
               placeholder="123456"
               value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+              onChange={(e) => setCode(toHalfWidthDigits(e.target.value))}
             />
             <button
               className="pt-btn primary"
