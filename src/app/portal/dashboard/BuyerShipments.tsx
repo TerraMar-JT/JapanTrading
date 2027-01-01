@@ -20,6 +20,7 @@ export default function BuyerShipments({ shipments }: { shipments: ShipmentRow[]
   const transit = shipments.filter((s) => s.status === "in_transit").length;
 
   const cards: { key: Filter; n: number; l: string; accent?: boolean }[] = [
+    { key: "all", n: shipments.length, l: "All Shipments" },
     { key: "arrived", n: arrived, l: "Completed - Arrived", accent: true },
     { key: "active", n: before + transit, l: "Active Order" },
     { key: "before_departure", n: before, l: "Before Departure" },
@@ -56,11 +57,6 @@ export default function BuyerShipments({ shipments }: { shipments: ShipmentRow[]
           <h2 className="pt-h2" style={{ margin: 0 }}>
             {heading} <span className="pt-muted">({shown.length})</span>
           </h2>
-          {filter !== "all" ? (
-            <button type="button" className="pt-btn" onClick={() => setFilter("all")}>
-              All shipments
-            </button>
-          ) : null}
         </div>
 
         {shown.length === 0 ? (

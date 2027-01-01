@@ -55,7 +55,7 @@
 .pt-actions{display:flex;gap:10px;align-items:center}
 .pt-btn.pt-danger{color:#b4384e;border-color:#e3c3ca}
 .pt-btn.pt-danger:hover{background:#fbeef0;border-color:#d79aa6}
-.pt-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.pt-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
 .pt-stat{background:#fff;border:1px solid #dae3e8;padding:18px}
 .pt-stat .n{font:400 34px "Times New Roman",Georgia,serif;color:#112e46;line-height:1}
 .pt-stat .l{font:600 11px system-ui;letter-spacing:.6px;color:#607689;margin-top:10px;text-transform:uppercase}
