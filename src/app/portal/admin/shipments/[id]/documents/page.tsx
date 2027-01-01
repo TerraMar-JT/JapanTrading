@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/portal/auth";
 import { getDocuments, getShipment } from "@/lib/portal/db";
 import { DOC_DEFS, isOther } from "@/lib/portal/documents";
-import { uploadDocument, setDocStatus, removeDocument } from "./actions";
+import { setDocStatus, removeDocument } from "./actions";
 import DocUploadForm from "./DocUploadForm";
 
 export const dynamic = "force-dynamic";
@@ -47,7 +47,6 @@ export default async function AdminDocuments({ params }: { params: Promise<{ id:
             {DOC_DEFS.map((def) => {
               const row = docs[def.key];
               const status = row?.status ?? "pending";
-              const upload = uploadDocument.bind(null, id, def.key);
               const markNa = setDocStatus.bind(null, id, def.key, "na");
               const markPending = setDocStatus.bind(null, id, def.key, "pending");
               const remove = removeDocument.bind(null, id, def.key);
@@ -78,7 +77,8 @@ export default async function AdminDocuments({ params }: { params: Promise<{ id:
                   </td>
                   <td>
                     <DocUploadForm
-                      action={upload}
+                      shipmentId={id}
+                      docKey={def.key}
                       other={isOther(def.key)}
                       currentName={row?.name && row.name !== def.label ? row.name : ""}
                     />

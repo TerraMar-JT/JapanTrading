@@ -14,66 +14,83 @@ function refresh(shipmentId: string) {
   revalidatePath(`/portal/admin/shipments/${shipmentId}/documents`);
 }
 
-// Ensure the private bucket exists (idempotent; safe if it was already created).
+// Ensure the private bucket exists (idempotent).
 async function ensureBucket(admin: ReturnType<typeof createAdminClient>) {
   const { data } = await admin.storage.getBucket(BUCKET);
   if (!data) await admin.storage.createBucket(BUCKET, { public: false });
 }
 
-// Upload a file (and, for "Other" slots, set its display name). If no file is
-// attached, only the name is updated. Returns a state for inline feedback.
-export async function uploadDocument(
+// Step 1: issue a short-lived signed upload URL so the BROWSER can upload the
+// file straight to Supabase Storage (bypasses the serverless request-body limit).
+export async function createSignedUpload(
+  shipmentId: string,
+  docKey: string
+): Promise<{ path?: string; token?: string; error?: string }> {
+  await requireAdmin();
+  try {
+    const admin = createAdminClient();
+    await ensureBucket(admin);
+    const path = `${shipmentId}/${docKey}`;
+    const { data, error } = await admin.storage
+      .from(BUCKET)
+      .createSignedUploadUrl(path, { upsert: true });
+    if (error || !data) return { error: error?.message ?? "Could not prepare the upload." };
+    return { path: data.path, token: data.token };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+// Step 2: record the uploaded file in the documents table (status → available).
+export async function confirmUpload(
   shipmentId: string,
   docKey: string,
-  _prev: UploadState,
-  formData: FormData
+  originalFilename: string,
+  customName: string
+): Promise<UploadState> {
+  await requireAdmin();
+  try {
+    const admin = createAdminClient();
+    const name = isOther(docKey) ? customName.trim() || defaultName(docKey) : defaultName(docKey);
+    const { error } = await admin.from("documents").upsert(
+      {
+        shipment_id: shipmentId,
+        doc_key: docKey,
+        name,
+        storage_path: `${shipmentId}/${docKey}`,
+        original_filename: originalFilename,
+        status: "available" as DocStatus,
+        uploaded_at: new Date().toISOString(),
+      },
+      { onConflict: "shipment_id,doc_key" }
+    );
+    if (error) return { error: error.message };
+    refresh(shipmentId);
+    return { ok: true };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+// Name-only save (for an "Other" slot without a file yet).
+export async function saveDocName(
+  shipmentId: string,
+  docKey: string,
+  customName: string
 ): Promise<UploadState> {
   await requireAdmin();
   const admin = createAdminClient();
-  const custom = String(formData.get("docname") ?? "").trim();
-  const name = isOther(docKey) ? custom || defaultName(docKey) : defaultName(docKey);
-  const file = formData.get("file") as File | null;
-
-  if (file && file.size > 0) {
-    try {
-      await ensureBucket(admin);
-      const path = `${shipmentId}/${docKey}`;
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      const { error: upErr } = await admin.storage
-        .from(BUCKET)
-        .upload(path, bytes, { upsert: true, contentType: file.type || "application/octet-stream" });
-      if (upErr) return { error: "Upload failed: " + upErr.message };
-      const { error: dbErr } = await admin.from("documents").upsert(
-        {
-          shipment_id: shipmentId,
-          doc_key: docKey,
-          name,
-          storage_path: path,
-          original_filename: file.name,
-          status: "available" as DocStatus,
-          uploaded_at: new Date().toISOString(),
-        },
-        { onConflict: "shipment_id,doc_key" }
-      );
-      if (dbErr) return { error: "File stored, but saving the record failed: " + dbErr.message };
-    } catch (e) {
-      return { error: "Upload error: " + (e instanceof Error ? e.message : String(e)) };
-    }
-  } else if (isOther(docKey)) {
-    // Name-only update / create a placeholder row.
-    const { data: existing } = await admin
-      .from("documents")
-      .select("doc_key")
-      .eq("shipment_id", shipmentId)
-      .eq("doc_key", docKey)
-      .maybeSingle();
-    if (existing) {
-      await admin.from("documents").update({ name }).eq("shipment_id", shipmentId).eq("doc_key", docKey);
-    } else {
-      await admin.from("documents").insert({ shipment_id: shipmentId, doc_key: docKey, name, status: "pending" });
-    }
+  const name = customName.trim() || defaultName(docKey);
+  const { data: existing } = await admin
+    .from("documents")
+    .select("doc_key")
+    .eq("shipment_id", shipmentId)
+    .eq("doc_key", docKey)
+    .maybeSingle();
+  if (existing) {
+    await admin.from("documents").update({ name }).eq("shipment_id", shipmentId).eq("doc_key", docKey);
   } else {
-    return { error: "Choose a file to upload." };
+    await admin.from("documents").insert({ shipment_id: shipmentId, doc_key: docKey, name, status: "pending" });
   }
   refresh(shipmentId);
   return { ok: true };
