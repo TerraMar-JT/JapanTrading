@@ -1,35 +1,32 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useRef } from "react";
 import { createClientAction } from "./actions";
 
 export default function AddClientForm() {
   const [state, action, pending] = useActionState(createClientAction, null);
+  const sendRef = useRef<HTMLInputElement>(null);
+
+  // Ask before sending the invitation email (only if emails were entered).
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    const raw = (e.currentTarget.elements.namedItem("emails") as HTMLTextAreaElement)?.value || "";
+    const list = raw.split(/[\n,]/).map((s) => s.trim()).filter(Boolean);
+    let send = "no";
+    if (list.length) {
+      send = window.confirm(
+        `Send the invitation email now to:\n\n${list.join("\n")}\n\nOK = Yes, send   /   Cancel = No, don’t send`
+      )
+        ? "yes"
+        : "no";
+    }
+    if (sendRef.current) sendRef.current.value = send;
+  }
+
   return (
     <section className="pt-card">
       <h2 className="pt-h2">Add client</h2>
-      {state?.ok ? (
-        <div className="pt-note">
-          <p>
-            <b>{state.name}</b> created.
-          </p>
-          <p style={{ marginTop: 8 }}>
-            Login ID: <code className="pt-code">{state.loginId}</code>
-          </p>
-          {state.invited ? (
-            <p className="pt-muted" style={{ marginTop: 8 }}>
-              Invitation email sent to: {state.sentTo?.join(", ")}. The buyer sets their own
-              password on first sign-in.
-            </p>
-          ) : (
-            <p className="pt-muted" style={{ marginTop: 8 }}>
-              No notification email was provided, so no invitation was sent. Add one via Edit and
-              use “Resend invitation”, or share the Login ID directly.
-            </p>
-          )}
-        </div>
-      ) : null}
-      <form action={action} className="pt-form">
+      <form action={action} onSubmit={handleSubmit} className="pt-form">
+        <input type="hidden" name="sendInvite" ref={sendRef} defaultValue="no" />
         <label>
           Company name
           <input name="name" required />

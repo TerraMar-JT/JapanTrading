@@ -1,18 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/portal/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendEmail } from "@/lib/portal/email";
 
-export type CreateClientState = {
-  ok?: boolean;
-  error?: string;
-  name?: string;
-  loginId?: string;
-  invited?: boolean;
-  sentTo?: string[];
-} | null;
+export type CreateClientState = { error?: string } | null;
 
 // Buyer invitation email (approved copy). No italic note, per the client.
 function inviteEmail(firstName: string, loginId: string) {
@@ -112,6 +106,8 @@ export async function createClientAction(
     .map((s) => s.trim())
     .filter(Boolean);
 
+  let clientId = "";
+  let status = "none";
   try {
     const admin = createAdminClient();
 
@@ -161,20 +157,28 @@ export async function createClientAction(
     });
     if (pErr) return { error: "Login created but profile link failed: " + pErr.message };
 
-    // Send the invitation email to the notification addresses (if any).
-    let invited = false;
+    // Send the invitation email only if the admin confirmed "Yes".
+    const doSend = String(formData.get("sendInvite") || "") === "yes";
+    let inviteStatus: "none" | "sent" | "skipped" | "failed" = "none";
     if (emails.length) {
-      const firstName = contact?.trim().split(/\s+/)[0] || name;
-      const { subject, text, html } = inviteEmail(firstName, loginId);
-      const r = await sendEmail(emails, subject, text, html);
-      invited = r.ok;
+      if (doSend) {
+        const firstName = contact?.trim().split(/\s+/)[0] || name;
+        const { subject, text, html } = inviteEmail(firstName, loginId);
+        const r = await sendEmail(emails, subject, text, html);
+        inviteStatus = r.ok ? "sent" : "failed";
+      } else {
+        inviteStatus = "skipped";
+      }
     }
 
     revalidatePath("/portal/admin/clients");
-    return { ok: true, name, loginId, invited, sentTo: emails };
+    clientId = client.id;
+    status = inviteStatus;
   } catch {
     return { error: "Unexpected error while creating the client." };
   }
+  // Show the result on the new client's own page (clear which client it is).
+  redirect(`/portal/admin/clients/${clientId}?created=1&invite=${status}`);
 }
 
 export type ResendState = { ok?: boolean; error?: string } | null;
