@@ -7,8 +7,11 @@ export default function PortalLogin() {
   const [state, action, pending] = useActionState(signInAction, null);
   return (
     <main className="pt-main">
+      <div className="pt-login-hero" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="pt-login-ship" src="/client-portal/flagship.png" alt="" />
+      </div>
       <div className="pt-login">
-        <div className="sea" />
         <p className="pt-eyebrow">JAPAN TRADING · INVITATION ONLY</p>
         <h1>Client Portal</h1>
         <form action={action} className="pt-form">

@@ -16,8 +16,13 @@
 .pt-btn.primary:hover{background:#0d2c40}
 .pt-btn:disabled{opacity:.6;cursor:default}
 .pt-card{background:#fff;border:1px solid #dae3e8;padding:24px}
-.pt-login{max-width:420px;margin:7vh auto;text-align:center}
-.pt-login .sea{height:150px;background:#23405b url("/client-portal/andes-asia.webp") center/cover no-repeat;margin-bottom:26px}
+.pt-login{max-width:420px;margin:26px auto 0;text-align:center}
+/* Login hero: wider ship banner; the flagship sails left → centre and stops (~2s). */
+.pt-login-hero{position:relative;width:min(840px,96%);height:190px;margin:5vh auto 0;overflow:hidden;border:1px solid #dae3e8;background:#23405b url("/client-portal/andes-asia.webp") center/cover no-repeat}
+.pt-login-ship{--sw:min(20.5%,190px);--dock:calc(var(--sw)/2 + 2%);position:absolute;bottom:14%;width:var(--sw);height:auto;transform:translateX(-50%);left:50%;filter:drop-shadow(0 7px 12px rgba(6,20,32,.35));animation:pt-login-sail 2s ease-out forwards}
+@keyframes pt-login-sail{from{left:var(--dock)}to{left:50%}}
+@media(max-width:740px){.pt-login-hero{height:150px;width:96%}.pt-login-ship{--sw:min(29.5%,121px)}}
+@media(prefers-reduced-motion:reduce){.pt-login-ship{animation:none}}
 .pt-login h1{font:normal 34px Optima,Georgia;margin:6px 0 4px}
 .pt-eyebrow{font:600 11px system-ui;letter-spacing:1px;color:#607689}
 .pt-form{text-align:left;margin-top:18px}
