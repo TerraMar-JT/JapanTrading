@@ -144,3 +144,17 @@ export async function getDocuments(shipmentId: string): Promise<Record<string, D
   for (const d of data ?? []) map[d.doc_key as string] = d as DocRow;
   return map;
 }
+
+// All documents grouped by shipment_id → doc_key (for the admin list overview).
+export async function getDocumentsByShipment(): Promise<Record<string, Record<string, DocRow>>> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("documents")
+    .select("shipment_id,doc_key,name,status,storage_path,original_filename,uploaded_at");
+  const map: Record<string, Record<string, DocRow>> = {};
+  for (const d of data ?? []) {
+    const sid = d.shipment_id as string;
+    (map[sid] ??= {})[d.doc_key as string] = d as DocRow;
+  }
+  return map;
+}
