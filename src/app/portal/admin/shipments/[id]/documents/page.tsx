@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/portal/auth";
 import { getDocuments, getShipment } from "@/lib/portal/db";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { DOC_DEFS, isOther } from "@/lib/portal/documents";
 import { setDocStatus, removeDocument } from "./actions";
 import DocUploadForm from "./DocUploadForm";
@@ -19,6 +20,25 @@ export default async function AdminDocuments({ params }: { params: Promise<{ id:
   const { id } = await params;
   const [shipment, docs] = await Promise.all([getShipment(id), getDocuments(id)]);
   if (!shipment) notFound();
+
+  // Short-lived signed links so the admin can open/download what was uploaded.
+  const admin = createAdminClient();
+  const viewUrl: Record<string, string> = {};
+  const downloadUrl: Record<string, string> = {};
+  await Promise.all(
+    DOC_DEFS.map(async (def) => {
+      const row = docs[def.key];
+      if (!row?.storage_path) return;
+      const [v, d] = await Promise.all([
+        admin.storage.from("documents").createSignedUrl(row.storage_path, 3600),
+        admin.storage
+          .from("documents")
+          .createSignedUrl(row.storage_path, 3600, { download: row.original_filename ?? true }),
+      ]);
+      if (v.data?.signedUrl) viewUrl[def.key] = v.data.signedUrl;
+      if (d.data?.signedUrl) downloadUrl[def.key] = d.data.signedUrl;
+    })
+  );
 
   return (
     <main className="pt-main">
@@ -65,10 +85,22 @@ export default async function AdminDocuments({ params }: { params: Promise<{ id:
                   <td>
                     {row?.original_filename ? (
                       <>
-                        {row.original_filename}
+                        {viewUrl[def.key] ? (
+                          <a href={viewUrl[def.key]} target="_blank" rel="noopener noreferrer">
+                            {row.original_filename}
+                          </a>
+                        ) : (
+                          row.original_filename
+                        )}
                         <br />
                         <span className="pt-muted">
                           {row.uploaded_at ? row.uploaded_at.slice(0, 10) : ""}
+                          {downloadUrl[def.key] ? (
+                            <>
+                              {" · "}
+                              <a href={downloadUrl[def.key]}>Download</a>
+                            </>
+                          ) : null}
                         </span>
                       </>
                     ) : (
@@ -77,6 +109,7 @@ export default async function AdminDocuments({ params }: { params: Promise<{ id:
                   </td>
                   <td>
                     <DocUploadForm
+                      key={row?.storage_path ? "has" : "none"}
                       shipmentId={id}
                       docKey={def.key}
                       other={isOther(def.key)}
