@@ -81,7 +81,7 @@ export default async function BuyerShipment({ params }: { params: Promise<{ id: 
         <span className={`pt-seapop ${popClass}`}>{popLabel}</span>
       </div>
 
-      <div className="pt-card">
+      <div className="pt-card pt-docnarrow">
         <div className="pt-nav" style={{ minHeight: 0, marginBottom: 12 }}>
           <h2 className="pt-h2" style={{ margin: 0 }}>Documents</h2>
           {availableCount > 0 ? (
