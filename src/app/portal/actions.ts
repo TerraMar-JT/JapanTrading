@@ -35,9 +35,8 @@ export async function signInAction(
     const supabase = await createClient();
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) return { error: "Invalid Login ID or password." };
-  } catch (e) {
-    // TEMP DEBUG: surface the underlying message to diagnose env/connectivity.
-    return { error: "DEBUG: " + (e instanceof Error ? e.message : String(e)) };
+  } catch {
+    return { error: "Sign-in is temporarily unavailable. Please try again shortly." };
   }
 
   redirect(role === "admin" ? "/portal/admin" : "/portal/dashboard");
