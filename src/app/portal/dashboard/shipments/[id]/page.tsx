@@ -46,17 +46,11 @@ export default async function BuyerShipment({ params }: { params: Promise<{ id: 
         <Link className="pt-btn" href="/portal/dashboard">← Dashboard</Link>
       </div>
 
-      {/* Gentle ship animation (respects reduced-motion). */}
-      <div className="pt-sea" aria-hidden="true">
-        <div className="pt-ship">
-          <svg width="74" height="40" viewBox="0 0 74 40" fill="none">
-            <path d="M6 26h54l-6 9H12z" fill="#0d2c40" />
-            <rect x="30" y="6" width="3" height="20" fill="#c6a77d" />
-            <path d="M33 8l16 9-16 5z" fill="#fff" />
-            <path d="M33 10v12l-12-6z" fill="#e7eef2" />
-          </svg>
-        </div>
-        <span className={`pt-badge ${shipment.status}`} style={{ position: "relative", zIndex: 1 }}>
+      {/* The Japan Trading flagship sailing the Andes⇄Asia route (respects reduced-motion). */}
+      <div className="pt-sea">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="pt-ship-img" src="/client-portal/flagship.png" alt="" aria-hidden="true" />
+        <span className={`pt-badge ${shipment.status} pt-sea-badge`}>
           {STATUS_LABELS[shipment.status]}
         </span>
       </div>
