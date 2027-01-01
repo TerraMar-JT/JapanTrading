@@ -11,17 +11,22 @@ export default function AddClientForm() {
       {state?.ok ? (
         <div className="pt-note">
           <p>
-            <b>{state.name}</b> created. Share these credentials with the buyer:
+            <b>{state.name}</b> created.
           </p>
           <p style={{ marginTop: 8 }}>
             Login ID: <code className="pt-code">{state.loginId}</code>
           </p>
-          <p style={{ marginTop: 4 }}>
-            Temporary password: <code className="pt-code">{state.tempPassword}</code>
-          </p>
-          <p className="pt-muted" style={{ marginTop: 8 }}>
-            (Email invitations &amp; first-login password change come in the next step.)
-          </p>
+          {state.invited ? (
+            <p className="pt-muted" style={{ marginTop: 8 }}>
+              Invitation email sent to: {state.sentTo?.join(", ")}. The buyer sets their own
+              password on first sign-in.
+            </p>
+          ) : (
+            <p className="pt-muted" style={{ marginTop: 8 }}>
+              No notification email was provided, so no invitation was sent. Add one via Edit and
+              use “Resend invitation”, or share the Login ID directly.
+            </p>
+          )}
         </div>
       ) : null}
       <form action={action} className="pt-form">

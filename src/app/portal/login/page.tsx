@@ -25,6 +25,9 @@ export default function PortalLogin() {
           {state?.error && <p className="pt-err">{state.error}</p>}
         </form>
         <p className="pt-muted" style={{ marginTop: 16 }}>
+          <a href="/portal/set-password">First time? Set your password →</a>
+        </p>
+        <p className="pt-muted">
           <a href="/portal/forgot">Forgot your password or Login ID?</a>
         </p>
         <p className="pt-muted">Access is by invitation only. New registration is not available.</p>

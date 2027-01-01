@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/portal/auth";
 import { getClient } from "@/lib/portal/db";
 import EditClientForm from "../EditClientForm";
+import ResendInviteButton from "../ResendInviteButton";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,7 @@ export default async function EditClientPage({ params }: { params: Promise<{ id:
         <Link className="pt-btn" href="/portal/admin/clients">← Clients</Link>
       </div>
       <EditClientForm client={client} />
+      <ResendInviteButton clientId={client.id} />
     </main>
   );
 }

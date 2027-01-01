@@ -3,14 +3,50 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/portal/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { sendEmail } from "@/lib/portal/email";
 
 export type CreateClientState = {
   ok?: boolean;
   error?: string;
   name?: string;
   loginId?: string;
-  tempPassword?: string;
+  invited?: boolean;
+  sentTo?: string[];
 } | null;
+
+// Buyer invitation email (approved copy). No italic note, per the client.
+function inviteEmail(firstName: string, loginId: string) {
+  const subject = "Welcome to the Japan Trading Client Portal";
+  const text = [
+    `Dear ${firstName},`,
+    ``,
+    `You have been invited to access the Japan Trading Client Portal.`,
+    ``,
+    `Your Login ID: ${loginId}`,
+    ``,
+    `For your security, please set your own password when you sign in for the first time.`,
+    ``,
+    `Your shipping documents are uploaded to the Client Portal, where you can`,
+    `preview and download them whenever you need.`,
+    ``,
+    `To get started, please visit https://japantrading.co/ and click "Client Portal".`,
+    ``,
+    `Best regards,`,
+    `Japan Trading Co., Ltd.`,
+  ].join("\n");
+  const esc = (s: string) =>
+    String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1a1a1a;line-height:1.6">
+<p>Dear ${esc(firstName)},</p>
+<p>You have been invited to access the Japan Trading Client Portal.</p>
+<p><strong>Your Login ID: ${esc(loginId)}</strong></p>
+<p>For your security, please set your own password when you sign in for the first time.</p>
+<p>Your shipping documents are uploaded to the Client Portal, where you can preview and download them whenever you need.</p>
+<p>To get started, please visit <a href="https://japantrading.co/">https://japantrading.co/</a> and click &ldquo;Client Portal&rdquo;.</p>
+<p>Best regards,<br>Japan Trading Co., Ltd.</p>
+</div>`;
+  return { subject, text, html };
+}
 
 function genLoginId(name: string): string {
   const base = name.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 6) || "CLIENT";
@@ -125,9 +161,54 @@ export async function createClientAction(
     });
     if (pErr) return { error: "Login created but profile link failed: " + pErr.message };
 
+    // Send the invitation email to the notification addresses (if any).
+    let invited = false;
+    if (emails.length) {
+      const firstName = contact?.trim().split(/\s+/)[0] || name;
+      const { subject, text, html } = inviteEmail(firstName, loginId);
+      const r = await sendEmail(emails, subject, text, html);
+      invited = r.ok;
+    }
+
     revalidatePath("/portal/admin/clients");
-    return { ok: true, name, loginId, tempPassword };
+    return { ok: true, name, loginId, invited, sentTo: emails };
   } catch {
     return { error: "Unexpected error while creating the client." };
+  }
+}
+
+export type ResendState = { ok?: boolean; error?: string } | null;
+
+// Re-send the invitation email to the client's current notification addresses.
+export async function resendInvite(
+  clientId: string,
+  _prev: ResendState,
+  _formData: FormData
+): Promise<ResendState> {
+  await requireAdmin();
+  try {
+    const admin = createAdminClient();
+    const { data: prof } = await admin
+      .from("profiles")
+      .select("login_id")
+      .eq("client_id", clientId)
+      .eq("role", "buyer")
+      .maybeSingle();
+    const { data: client } = await admin
+      .from("clients")
+      .select("name,contact_person")
+      .eq("id", clientId)
+      .maybeSingle();
+    const { data: emails } = await admin.from("client_emails").select("email").eq("client_id", clientId);
+    const to = (emails ?? []).map((e) => e.email as string).filter(Boolean);
+    if (!prof?.login_id) return { error: "This client has no buyer login." };
+    if (!to.length) return { error: "Add a notification email first, then resend." };
+    const firstName = client?.contact_person?.trim().split(/\s+/)[0] || client?.name || "Customer";
+    const { subject, text, html } = inviteEmail(firstName, prof.login_id as string);
+    const r = await sendEmail(to, subject, text, html);
+    if (!r.ok) return { error: r.error ?? "Could not send the invitation." };
+    return { ok: true };
+  } catch {
+    return { error: "Could not send the invitation." };
   }
 }
