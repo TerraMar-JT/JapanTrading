@@ -21,24 +21,22 @@ export async function signInAction(
   let role = "buyer";
   try {
     const admin = createAdminClient();
-    const { data: prof, error: qErr } = await admin
+    const { data: prof } = await admin
       .from("profiles")
       .select("id,role")
       .eq("login_id", loginId)
       .maybeSingle();
-    if (qErr) return { error: "DEBUG profiles query: " + qErr.message };
-    if (!prof) return { error: "DEBUG: no profile found for Login ID '" + loginId + "'" };
+    if (!prof) return { error: "Invalid Login ID or password." };
     role = prof.role;
-    const { data: u, error: uErr } = await admin.auth.admin.getUserById(prof.id);
-    if (uErr) return { error: "DEBUG getUserById: " + uErr.message };
+    const { data: u } = await admin.auth.admin.getUserById(prof.id);
     const email = u?.user?.email ?? undefined;
-    if (!email) return { error: "DEBUG: profile has no auth email" };
+    if (!email) return { error: "Invalid Login ID or password." };
 
     const supabase = await createClient();
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) return { error: "DEBUG signIn: " + error.message };
-  } catch (e) {
-    return { error: "DEBUG threw: " + (e instanceof Error ? e.message : String(e)) };
+    if (error) return { error: "Invalid Login ID or password." };
+  } catch {
+    return { error: "Sign-in is temporarily unavailable. Please try again shortly." };
   }
 
   redirect(role === "admin" ? "/portal/admin" : "/portal/dashboard");

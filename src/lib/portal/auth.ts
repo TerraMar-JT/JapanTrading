@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 export type PortalRole = "admin" | "buyer";
@@ -45,4 +46,19 @@ export async function getProfile(): Promise<PortalProfile | null> {
     // Config/connectivity error — treat as signed-out rather than crashing the page.
     return null;
   }
+}
+
+// Guards for server components / actions. Redirect rather than throw.
+export async function requireAdmin(): Promise<PortalProfile> {
+  const p = await getProfile();
+  if (!p) redirect("/portal/login");
+  if (p.role !== "admin") redirect("/portal/dashboard");
+  return p;
+}
+
+export async function requireBuyer(): Promise<PortalProfile> {
+  const p = await getProfile();
+  if (!p) redirect("/portal/login");
+  if (p.role !== "buyer") redirect("/portal/admin");
+  return p;
 }
