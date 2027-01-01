@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { headers } from "next/headers";
 import { requireAdmin } from "@/lib/portal/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendEmail } from "@/lib/portal/email";
@@ -42,14 +41,10 @@ async function maybeNotifyEtaChange(
     const firstName =
       client?.contact_person?.trim().split(/\s+/)[0] || client?.name || "Customer";
 
-    // Link to the Japan Trading home page of the CURRENT environment, where the
-    // buyer signs in via the "Client Portal" button. In production this is
-    // https://japantrading.co/ ; on the preview it is the preview home page.
-    const h = await headers();
-    const host = h.get("host");
-    const proto = h.get("x-forwarded-proto") || "https";
-    const site = host ? `${proto}://${host}` : process.env.NEXT_PUBLIC_SITE_URL || "https://japantrading.co";
-    const loginUrl = `${site}/`;
+    // Always the Japan Trading home page (where the buyer enters via the
+    // "Client Portal" button). Fixed to the production domain by design.
+    const base = (process.env.NEXT_PUBLIC_SITE_URL || "https://japantrading.co").replace(/\/+$/, "");
+    const loginUrl = `${base}/`;
 
     const subject = `Shipment Update | PO ${f.po_no ?? ""} – Revised ETA`;
     const text = [
