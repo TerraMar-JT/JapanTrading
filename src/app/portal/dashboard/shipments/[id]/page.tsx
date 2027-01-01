@@ -20,6 +20,11 @@ export default async function BuyerShipment({ params }: { params: Promise<{ id: 
   const rows = DOC_DEFS.map((def) => ({ def, row: docs[def.key] })).filter(
     ({ row }) => (row?.status ?? "pending") !== "na"
   );
+  // Available (with Preview/Download) first; Pending (Awaiting upload) below. Stable sort.
+  rows.sort(
+    (a, b) =>
+      (a.row?.status === "available" ? 0 : 1) - (b.row?.status === "available" ? 0 : 1)
+  );
 
   const links: Record<string, { view: string; download: string }> = {};
   await Promise.all(
@@ -110,14 +115,20 @@ export default async function BuyerShipment({ params }: { params: Promise<{ id: 
                       {status === "available" ? "Available" : "Pending"}
                     </span>
                   </td>
-                  <td>
+                  <td style={{ textAlign: "right" }}>
                     {link ? (
-                      <div className="pt-actions">
+                      <>
                         <a className="pt-btn" href={link.view} target="_blank" rel="noopener noreferrer">
                           Preview
                         </a>
-                        <a className="pt-btn primary" href={link.download}>Download</a>
-                      </div>
+                        <a
+                          className="pt-btn primary"
+                          href={link.download}
+                          style={{ marginLeft: 8 }}
+                        >
+                          Download
+                        </a>
+                      </>
                     ) : (
                       <span className="pt-muted">Awaiting upload</span>
                     )}
