@@ -43,7 +43,7 @@ Netlify → site **japantrading** → **Site configuration → Environment varia
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | from Supabase |
 | `SUPABASE_SERVICE_ROLE_KEY` | from Supabase (secret) |
 | `RESEND_API_KEY` | from Resend (secret) |
-| `PORTAL_FROM_EMAIL` | `Japan Trading <notifications@japantrading.co>` |
+| `PORTAL_FROM_EMAIL` | `Japan Trading <notifications@notify.japantrading.co>` (your verified domain) |
 | `NEXT_PUBLIC_SITE_URL` | `https://japantrading.co` |
 
 > The two **secret** keys (`service_role`, `RESEND_API_KEY`) must only live in Netlify env vars /

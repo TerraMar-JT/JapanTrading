@@ -1,0 +1,30 @@
+/* Client Portal — app styles (navy / gold / square, matching the approved prototype) */
+.pt{min-height:100vh;background:#f5f7f8;color:#112e46;font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:normal}
+.pt a{color:#17496b;text-decoration:none}
+.pt-header{background:#fff;border-bottom:1px solid #dae3e8}
+.pt-wrap{width:min(1150px,92%);margin:0 auto}
+.pt-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:76px}
+.pt-brand{display:flex;align-items:baseline;gap:11px}
+.pt-brand b{font:400 25px "Cormorant Garamond",Georgia,serif;letter-spacing:.03em;color:#112e46;display:inline-flex;align-items:baseline}
+.pt-brand .dot{width:7px;height:7px;border-radius:50%;background:#c0392b;display:inline-block;margin-left:5px}
+.pt-brand small{font:600 11px system-ui;color:#607689;letter-spacing:.7px}
+.pt-main{width:min(1150px,92%);margin:0 auto;padding:32px 0}
+.pt-title{font:normal 30px Optima,Georgia;margin:0}
+.pt-btn{cursor:pointer;font:600 13px system-ui;background:#fff;color:#17496b;border:1px solid #d4dfe5;padding:11px 16px;border-radius:0;text-decoration:none;display:inline-block}
+.pt-btn:hover{background:#edf6fc;border-color:#82a6bf}
+.pt-btn.primary{background:#123851;color:#fff;border-color:#123851}
+.pt-btn.primary:hover{background:#0d2c40}
+.pt-btn:disabled{opacity:.6;cursor:default}
+.pt-card{background:#fff;border:1px solid #dae3e8;padding:24px}
+.pt-login{max-width:420px;margin:7vh auto;text-align:center}
+.pt-login .sea{height:150px;background:#23405b url("/client-portal/andes-asia.webp") center/cover no-repeat;margin-bottom:26px}
+.pt-login h1{font:normal 34px Optima,Georgia;margin:6px 0 4px}
+.pt-eyebrow{font:600 11px system-ui;letter-spacing:1px;color:#607689}
+.pt-form{text-align:left;margin-top:18px}
+.pt-form label{display:block;font:600 11px system-ui;color:#607689;letter-spacing:.7px;margin:14px 0 6px}
+.pt-form input{display:block;width:100%;font:14px system-ui;color:#123851;border:1px solid #cddce5;background:#fff;border-radius:0;padding:11px}
+.pt-form input:focus{outline:none;border-color:#123851}
+.pt-form .primary{width:100%;margin-top:20px;padding:13px}
+.pt-err{color:#b4384e;font-size:13px;margin-top:12px}
+.pt-muted{color:#607689;font-size:13px}
+.pt-foot{text-align:center;color:#607689;font-size:13px;padding:24px}
