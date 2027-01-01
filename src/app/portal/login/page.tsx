@@ -24,10 +24,10 @@ export default function PortalLogin() {
           </button>
           {state?.error && <p className="pt-err">{state.error}</p>}
         </form>
-        <p className="pt-muted" style={{ marginTop: 16 }}>
+        <p className="pt-muted" style={{ marginTop: 20 }}>
           <a href="/portal/set-password">First time? Set your password →</a>
         </p>
-        <p className="pt-muted">
+        <p className="pt-muted" style={{ marginTop: 12 }}>
           <a href="/portal/forgot">Forgot your password or Login ID?</a>
         </p>
         <p className="pt-muted">Access is by invitation only. New registration is not available.</p>
