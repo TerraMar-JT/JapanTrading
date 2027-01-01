@@ -18,6 +18,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
             </b>
             <small>│ CLIENT PORTAL</small>
           </Link>
+          <Link href="/portal" className="pt-btn">⌂ Home</Link>
         </div>
       </header>
       {children}

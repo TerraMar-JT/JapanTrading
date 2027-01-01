@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireBuyer } from "@/lib/portal/auth";
 import { getMyClientName, listShipments, STATUS_LABELS } from "@/lib/portal/db";
 import { signOutAction } from "../actions";
@@ -43,6 +44,9 @@ export default async function BuyerDashboard() {
 
       <div className="pt-card">
         <h2 className="pt-h2">Active Shipments</h2>
+        <p className="pt-muted" style={{ marginBottom: 6 }}>
+          Select a shipment to view its documents.
+        </p>
         {shipments.length === 0 ? (
           <p className="pt-muted" style={{ marginTop: 8 }}>
             No shipments on record yet. Your Japan Trading representative will add them here.
@@ -58,11 +62,12 @@ export default async function BuyerDashboard() {
                 <th>B/L No.</th>
                 <th>ETA</th>
                 <th>Status</th>
+                <th></th>
               </tr>
             </thead>
             <tbody>
               {shipments.map((s) => (
-                <tr key={s.id}>
+                <tr key={s.id} className="pt-rowlink">
                   <td>{s.po_no ?? "—"}</td>
                   <td>{s.jt_no}</td>
                   <td>{s.product ?? "—"}</td>
@@ -73,6 +78,11 @@ export default async function BuyerDashboard() {
                   <td>{s.eta ?? "—"}</td>
                   <td>
                     <span className={`pt-badge ${s.status}`}>{STATUS_LABELS[s.status]}</span>
+                  </td>
+                  <td>
+                    <Link className="pt-btn" href={`/portal/dashboard/shipments/${s.id}`}>
+                      Documents →
+                    </Link>
                   </td>
                 </tr>
               ))}
