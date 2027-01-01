@@ -46,6 +46,7 @@ export default async function BuyerShipment({ params }: { params: Promise<{ id: 
       : shipment.status === "in_transit"
       ? "pt-pop-center"
       : "pt-pop-left";
+  const popLabel = shipment.status === "arrived" ? "Arrived!" : STATUS_LABELS[shipment.status];
 
   return (
     <main className="pt-main">
@@ -63,11 +64,11 @@ export default async function BuyerShipment({ params }: { params: Promise<{ id: 
       {/* The Japan Trading flagship sailing origin → destination; position reflects status. */}
       <div className="pt-sea">
         <span className="pt-port pt-port-l">
-          <i>Departure</i>
+          <i>Origin</i>
           <b>{shipment.origin ?? "—"}</b>
         </span>
         <span className="pt-port pt-port-r">
-          <i>Arrival</i>
+          <i>Destination</i>
           <b>{shipment.destination ?? "—"}</b>
         </span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -77,7 +78,7 @@ export default async function BuyerShipment({ params }: { params: Promise<{ id: 
           alt=""
           aria-hidden="true"
         />
-        <span className={`pt-seapop ${popClass}`}>{STATUS_LABELS[shipment.status]}</span>
+        <span className={`pt-seapop ${popClass}`}>{popLabel}</span>
       </div>
 
       <div className="pt-card">

@@ -1,12 +1,13 @@
 // The fixed document set every shipment has, plus three admin-named "Other" slots.
 
+// The seven fixed documents, per the project spec (Claude-Prompt.md).
 export const FIXED_DOCS = [
   { key: "purchase_order", label: "Purchase Order" },
-  { key: "proforma_invoice", label: "Proforma Invoice" },
   { key: "commercial_invoice", label: "Commercial Invoice" },
   { key: "packing_list", label: "Packing List" },
   { key: "bill_of_lading", label: "Bill of Lading" },
   { key: "certificate_of_origin", label: "Certificate of Origin" },
+  { key: "phytosanitary_certificate", label: "Phytosanitary Certificate" },
   { key: "certificate_of_analysis", label: "Certificate of Analysis" },
 ] as const;
 
