@@ -28,6 +28,10 @@ export default async function AdminHome() {
           <span className="pt-tile-t">Settings</span>
           <span className="pt-muted">Dropdown options</span>
         </Link>
+        <Link href="/portal/admin/security" className="pt-card pt-tile">
+          <span className="pt-tile-t">Security</span>
+          <span className="pt-muted">Two-factor authentication</span>
+        </Link>
       </div>
     </main>
   );

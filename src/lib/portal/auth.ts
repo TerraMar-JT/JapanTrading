@@ -55,6 +55,16 @@ export async function requireAdmin(): Promise<PortalProfile> {
   const p = await getProfile();
   if (!p) redirect("/portal/login");
   if (p.role !== "admin") redirect("/portal/dashboard");
+  // If this admin has enabled two-factor auth, require the 6-digit step (AAL2).
+  let needsMfa = false;
+  try {
+    const supabase = await createClient();
+    const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    needsMfa = !!data && data.nextLevel === "aal2" && data.currentLevel !== "aal2";
+  } catch {
+    needsMfa = false;
+  }
+  if (needsMfa) redirect("/portal/mfa");
   return p;
 }
 
