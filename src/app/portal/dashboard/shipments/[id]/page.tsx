@@ -33,6 +33,20 @@ export default async function BuyerShipment({ params }: { params: Promise<{ id: 
 
   const availableCount = rows.filter(({ row }) => row?.status === "available").length;
 
+  // Ship position & status popup reflect where the shipment is on its voyage.
+  const shipClass =
+    shipment.status === "arrived"
+      ? "pt-ship-arrived"
+      : shipment.status === "in_transit"
+      ? "pt-ship-transit"
+      : "";
+  const popClass =
+    shipment.status === "arrived"
+      ? "pt-pop-right"
+      : shipment.status === "in_transit"
+      ? "pt-pop-center"
+      : "pt-pop-left";
+
   return (
     <main className="pt-main">
       <div className="pt-nav" style={{ marginBottom: 6 }}>
@@ -46,13 +60,24 @@ export default async function BuyerShipment({ params }: { params: Promise<{ id: 
         <Link className="pt-btn" href="/portal/dashboard">← Dashboard</Link>
       </div>
 
-      {/* The Japan Trading flagship sailing the Andes⇄Asia route (respects reduced-motion). */}
+      {/* The Japan Trading flagship sailing origin → destination; position reflects status. */}
       <div className="pt-sea">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="pt-ship-img" src="/client-portal/flagship.png" alt="" aria-hidden="true" />
-        <span className={`pt-badge ${shipment.status} pt-sea-badge`}>
-          {STATUS_LABELS[shipment.status]}
+        <span className="pt-port pt-port-l">
+          <i>Departure</i>
+          <b>{shipment.origin ?? "—"}</b>
         </span>
+        <span className="pt-port pt-port-r">
+          <i>Arrival</i>
+          <b>{shipment.destination ?? "—"}</b>
+        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className={`pt-ship-img ${shipClass}`}
+          src="/client-portal/flagship.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <span className={`pt-seapop ${popClass}`}>{STATUS_LABELS[shipment.status]}</span>
       </div>
 
       <div className="pt-card">
