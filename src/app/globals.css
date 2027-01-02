@@ -337,6 +337,16 @@ h1,h2,h3,h4,h5,h6{font-weight:400;line-height:1.3}
   .inforow{grid-template-columns:1fr;gap:.4rem}
   .contact-form__row{flex-direction:column;gap:0}
   .contact-form__field--title{flex:unset;width:100%}
+  /* Mobile hero: push the decorative frame below the fixed header so its top edge is visible. */
+  .hero__frame{top:90px}
+}
+
+/* Phones: let the hero grow to fit its content and top-align it below the fixed
+   header, so the heading's top is never clipped. */
+@media(max-width:600px){
+  .hero{height:auto;min-height:72vh}
+  .hero__inner{position:relative;justify-content:flex-start;padding-top:104px;padding-bottom:2.6rem}
+  .hero__frame{top:86px;left:14px;right:14px;bottom:14px}
 }
 
 /* ============================================================ JAPANESE / SPANISH ADJUSTMENTS */
